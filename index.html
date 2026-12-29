@@ -1,97 +1,436 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ludo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101027">
+<title>Bhutu Ludo</title>
+
 <style>
-  body { font-family: sans-serif; text-align: center; background: #fafafa; margin: 0; padding: 12px; }
-  #info { font-size: 20px; margin: 10px; font-weight: bold; }
-  #dice { font-size: 56px; margin: 8px; }
-  button { font-size: 20px; padding: 12px 28px; border-radius: 10px; border: none; background: #333; color: #fff; }
-  #board { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 420px; margin: 16px auto; }
-  .player { border: 3px solid #ccc; border-radius: 12px; padding: 10px; }
-  .player.active { box-shadow: 0 0 10px 3px gold; }
-  .red { background: #ffd6d6; } .green { background: #d6ffd6; }
-  .yellow { background: #fff7c2; } .blue { background: #d6e6ff; }
-  .token { display: inline-block; width: 52px; height: 52px; line-height: 52px; border-radius: 50%; margin: 4px; font-size: 14px; color: #fff; background: #555; }
-  .token.can { outline: 4px solid black; }
-  .token.done { opacity: 0.4; }
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#101027;
+  color:white;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+.app{
+  max-width:480px;
+  margin:auto;
+  padding:20px 17px 35px;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.logo span{color:#a78bfa}
+
+.profile{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#29264b;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  border:1px solid #6655a9;
+}
+
+.hero{
+  background:linear-gradient(135deg,#30215f,#171b46,#25215c);
+  border:1px solid #55458b;
+  border-radius:23px;
+  padding:24px 18px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+
+.hero:after{
+  content:"🎲";
+  position:absolute;
+  font-size:105px;
+  right:-5px;
+  bottom:-15px;
+  opacity:.18;
+  transform:rotate(-15deg);
+}
+
+.hero h1{
+  font-size:29px;
+  line-height:1.3;
+  margin-bottom:8px;
+}
+
+.hero h1 span{color:#c4a5ff}
+
+.hero p{
+  color:#c8c2e3;
+  font-size:13px;
+  line-height:1.6;
+  max-width:230px;
+}
+
+.section-title{
+  font-size:18px;
+  font-weight:bold;
+  margin-bottom:13px;
+}
+
+.player-box{
+  background:#1b1b38;
+  border:1px solid #343456;
+  padding:17px;
+  border-radius:17px;
+  margin-bottom:24px;
+}
+
+.player-options{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:13px;
+}
+
+.player{
+  background:#252544;
+  border:1px solid #454568;
+  color:white;
+  padding:14px 5px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.player.active{
+  background:#6542b5;
+  border:2px solid #b79aff;
+  box-shadow:0 0 14px #8058dc55;
+}
+
+.modes{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.mode{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  background:#1b1b38;
+  border:1px solid #363654;
+  border-radius:17px;
+  padding:16px;
+  cursor:pointer;
+  transition:.2s;
+  color:white;
+  text-align:left;
+  width:100%;
+}
+
+.mode:active{transform:scale(.98)}
+
+.mode.online{
+  background:linear-gradient(110deg,#292052,#1d244b);
+  border:1px solid #7655cb;
+}
+
+.mode-icon{
+  width:55px;
+  height:55px;
+  flex-shrink:0;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font-size:29px;
+}
+
+.classic-icon{background:#2c634d}
+.computer-icon{background:#304e79}
+.online-icon{background:#573b8e}
+
+.mode-info{flex:1}
+
+.mode-info h3{
+  font-size:16px;
+  margin-bottom:5px;
+}
+
+.mode-info p{
+  font-size:12px;
+  color:#aaaac6;
+}
+
+.arrow{
+  font-size:24px;
+  color:#aaa0d9;
+}
+
+.tag{
+  font-size:9px;
+  background:#8a5ae8;
+  padding:4px 7px;
+  border-radius:5px;
+  margin-left:5px;
+}
+
+.footer{
+  text-align:center;
+  color:#777792;
+  font-size:11px;
+  margin-top:30px;
+}
+
+/* ROOM POPUP */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+  background:#1d1c3b;
+  border:1px solid #6953a5;
+  border-radius:22px;
+  padding:23px 19px;
+  width:100%;
+  max-width:380px;
+}
+
+.modal-box h2{
+  font-size:22px;
+  margin-bottom:7px;
+}
+
+.modal-box p{
+  color:#aaaac6;
+  font-size:12px;
+  margin-bottom:18px;
+}
+
+.modal-box input{
+  width:100%;
+  background:#101027;
+  border:1px solid #48456d;
+  color:white;
+  padding:14px;
+  border-radius:11px;
+  margin-bottom:12px;
+  font-size:15px;
+  outline:none;
+}
+
+.modal-box input:focus{
+  border-color:#a78bfa;
+}
+
+.action-btn{
+  width:100%;
+  border:0;
+  padding:14px;
+  border-radius:11px;
+  background:#8155d5;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  margin-top:8px;
+  cursor:pointer;
+}
+
+.join-btn{
+  background:#303050;
+  border:1px solid #62548d;
+}
+
+.close{
+  float:right;
+  background:none;
+  border:0;
+  color:white;
+  font-size:23px;
+  cursor:pointer;
+}
+
+#message{
+  color:#c4a5ff;
+  font-size:12px;
+  margin-top:12px;
+}
 </style>
 </head>
+
 <body>
-<h2>लूडो</h2>
-<div id="info"></div>
-<div id="dice">🎲</div>
-<button id="roll">पासा फेंको</button>
-<div id="board"></div>
-<p>हर गोटी को 0 से 30 तक चलना है। 6 आए तो गोटी बाहर निकलती है और दोबारा मौका मिलता है।</p>
+
+<div class="app">
+
+  <header class="header">
+    <div class="logo">BHUTU <span>LUDO</span></div>
+    <div class="profile">👤</div>
+  </header>
+
+  <section class="hero">
+    <h1>Let's Play <span>Ludo!</span></h1>
+    <p>Roll the dice, make your move and become the Ludo champion.</p>
+  </section>
+
+  <div class="player-box">
+    <div class="section-title">👥 Select Players</div>
+    <div class="player-options">
+      <button class="player" data-count="2">2 Players</button>
+      <button class="player" data-count="3">3 Players</button>
+      <button class="player active" data-count="4">4 Players</button>
+    </div>
+  </div>
+
+  <div class="section-title">🎮 Choose Game Mode</div>
+
+  <div class="modes">
+
+    <button class="mode" onclick="comingSoon('Classical Mode')">
+      <div class="mode-icon classic-icon">🎲</div>
+      <div class="mode-info">
+        <h3>Classical Mode</h3>
+        <p>Play Ludo with friends locally</p>
+      </div>
+      <div class="arrow">›</div>
+    </button>
+
+    <button class="mode" onclick="comingSoon('Computer Mode')">
+      <div class="mode-icon computer-icon">🤖</div>
+      <div class="mode-info">
+        <h3>Play vs Computer</h3>
+        <p>Challenge the computer and win</p>
+      </div>
+      <div class="arrow">›</div>
+    </button>
+
+    <button class="mode online" onclick="openRoom()">
+      <div class="mode-icon online-icon">🌐</div>
+      <div class="mode-info">
+        <h3>Online Friends <span class="tag">ONLINE</span></h3>
+        <p>Create room or join your friends</p>
+      </div>
+      <div class="arrow">›</div>
+    </button>
+
+  </div>
+
+  <div class="footer">
+    BHUTU LUDO • PLAY TOGETHER
+  </div>
+
+</div>
+
+<!-- ONLINE ROOM MODAL -->
+
+<div class="modal" id="roomModal">
+  <div class="modal-box">
+
+    <button class="close" onclick="closeRoom()">×</button>
+
+    <h2>🌐 Online Friends</h2>
+    <p>Enter your name to play with friends.</p>
+
+    <input id="playerName" type="text"
+      placeholder="Enter your name" maxlength="16">
+
+    <button class="action-btn" onclick="createRoom()">
+      Create Room
+    </button>
+
+    <input id="roomCode" type="text"
+      placeholder="Enter Room Code" maxlength="8">
+
+    <button class="action-btn join-btn" onclick="joinRoom()">
+      Join Room
+    </button>
+
+    <div id="message"></div>
+
+  </div>
+</div>
+
 <script>
-const names = ['लाल', 'हरा', 'पीला', 'नीला'];
-const cls = ['red', 'green', 'yellow', 'blue'];
-const FINISH = 30;
-let pos = [[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];
-let turn = 0, dice = 0, rolled = false;
 
-function render() {
-  document.getElementById('info').textContent = names[turn] + ' की बारी';
-  const board = document.getElementById('board');
-  board.innerHTML = '';
-  for (let p = 0; p < 4; p++) {
-    const box = document.createElement('div');
-    box.className = 'player ' + cls[p] + (p === turn ? ' active' : '');
-    box.innerHTML = '<b>' + names[p] + '</b><br>';
-    for (let t = 0; t < 4; t++) {
-      const el = document.createElement('div');
-      const v = pos[p][t];
-      el.className = 'token' + (v === FINISH ? ' done' : '');
-      el.textContent = v === -1 ? 'घर' : (v === FINISH ? 'पूरा' : v);
-      if (p === turn && rolled && canMove(p, t)) {
-        el.className += ' can';
-        el.onclick = () => move(t);
-      }
-      box.appendChild(el);
-    }
-    board.appendChild(box);
-  }
+let selectedPlayers=4;
+
+document.querySelectorAll('.player').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.player').forEach(b=>{
+      b.classList.remove('active');
+    });
+
+    btn.classList.add('active');
+    selectedPlayers=Number(btn.dataset.count);
+  });
+});
+
+function comingSoon(mode){
+  alert(mode+' will be available soon!');
 }
 
-function canMove(p, t) {
-  const v = pos[p][t];
-  if (v === FINISH) return false;
-  if (v === -1) return dice === 6;
-  return v + dice <= FINISH;
+function openRoom(){
+  document.getElementById('roomModal').classList.add('show');
 }
 
-function nextTurn() {
-  rolled = false;
-  turn = (turn + 1) % 4;
-  render();
+function closeRoom(){
+  document.getElementById('roomModal').classList.remove('show');
 }
 
-function move(t) {
-  const v = pos[turn][t];
-  pos[turn][t] = (v === -1) ? 0 : v + dice;
-  if (pos[turn].every(x => x === FINISH)) {
-    alert(names[turn] + ' जीत गया!');
-    pos = [[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];
-    turn = 0; rolled = false; render();
+function createRoom(){
+  const name=document.getElementById('playerName').value.trim();
+
+  if(!name){
+    document.getElementById('message').textContent='Please enter your name first.';
     return;
   }
-  if (dice === 6) { rolled = false; render(); }
-  else nextTurn();
+
+  document.getElementById('message').textContent=
+    'Room system will be connected in the next update.';
 }
 
-document.getElementById('roll').onclick = () => {
-  if (rolled) return;
-  dice = Math.floor(Math.random() * 6) + 1;
-  document.getElementById('dice').textContent = dice;
-  rolled = true;
-  const any = [0,1,2,3].some(t => canMove(turn, t));
-  render();
-  if (!any) setTimeout(nextTurn, 900);
-};
-render();
+function joinRoom(){
+  const name=document.getElementById('playerName').value.trim();
+  const code=document.getElementById('roomCode').value.trim();
+
+  if(!name || !code){
+    document.getElementById('message').textContent=
+      'Enter your name and room code.';
+    return;
+  }
+
+  document.getElementById('message').textContent=
+    'Room system will be connected in the next update.';
+}
+
 </script>
+
 </body>
 </html>
