@@ -2,315 +2,325 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1689e9">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#1261bd">
 <title>Bhutu Ludo</title>
 
 <style>
 *{
+  box-sizing:border-box;
   margin:0;
   padding:0;
-  box-sizing:border-box;
 }
 
 body{
   font-family:Arial,sans-serif;
-  background:#eaf5ff;
-  color:#24334c;
+  background:#1255ad;
+  color:white;
   min-height:100vh;
 }
 
 .app{
+  width:100%;
   max-width:480px;
-  margin:auto;
   min-height:100vh;
-  background:#f3f9ff;
-  padding-bottom:85px;
+  margin:auto;
+  padding-bottom:90px;
+  background:
+    radial-gradient(ellipse at 50% 40%,#3999f8 0%,transparent 55%),
+    linear-gradient(160deg,#187bd6,#1749a4 75%);
 }
 
 /* HEADER */
 
 .header{
-  background:linear-gradient(135deg,#087de0,#24b1f4);
-  padding:18px 18px 25px;
-  color:white;
-  border-radius:0 0 25px 25px;
+  padding:25px 20px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 
-.top{
+.header h1{
+  font-size:27px;
+  font-weight:500;
+}
+
+.header-actions{
+  display:flex;
+  gap:18px;
+  font-size:27px;
+}
+
+/* BANNER */
+
+.banner{
+  margin:5px 18px 25px;
+  height:112px;
+  border-radius:19px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 80% 40%,#ffdd76,transparent 25%),
+    linear-gradient(110deg,#4c210c,#c87916,#4b220e);
+  border:2px solid #eab65c;
   display:flex;
   align-items:center;
   justify-content:space-between;
+  padding:15px;
+  box-shadow:0 5px 15px #092d6655;
 }
 
-.brand{
-  font-size:24px;
+.banner h2{
+  color:#ffe77c;
+  font-size:22px;
+  line-height:1.2;
   font-weight:900;
+  text-shadow:2px 3px 2px #702d00;
+}
+
+.banner p{
+  color:white;
+  font-size:11px;
+  margin-top:7px;
+}
+
+.banner-icon{
+  font-size:65px;
+  filter:drop-shadow(0 5px 4px #0005);
+}
+
+/* MAIN PANEL */
+
+.main-panel{
+  margin:0 13px;
+  padding:18px 13px 19px;
+  border-radius:28px;
+  border:4px solid #75b9ff;
+  background:
+    radial-gradient(ellipse at top,#69b3ff,#3888ed 55%,#2771d9);
+  box-shadow:
+    0 8px 0 #1555a7,
+    0 12px 25px #073b8655,
+    inset 0 0 15px #ffffff40;
+}
+
+.game-logo{
+  text-align:center;
+  height:155px;
+  position:relative;
+}
+
+.logo-dice{
+  font-size:75px;
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%) rotate(-12deg);
+  filter:drop-shadow(0 6px 4px #154e8c);
+}
+
+.logo-pieces{
+  position:absolute;
+  top:12px;
+  left:0;
+  right:0;
+  font-size:38px;
+  display:flex;
+  justify-content:space-around;
+}
+
+.game-logo h1{
+  position:absolute;
+  bottom:8px;
+  left:0;
+  right:0;
+  font-size:46px;
+  font-weight:1000;
+  color:#ffe15b;
+  -webkit-text-stroke:1.5px #a34c05;
+  text-shadow:
+    0 4px 0 #9b4600,
+    2px 6px 5px #174b8c;
   letter-spacing:1px;
 }
 
-.brand span{
-  color:#ffe45c;
-}
+/* TITLE */
 
-.profile{
-  background:#ffffff30;
-  border:2px solid #ffffff70;
-  border-radius:50%;
-  width:43px;
-  height:43px;
-  display:grid;
-  place-items:center;
-  font-size:22px;
-}
-
-.welcome{
-  margin-top:23px;
-}
-
-.welcome h2{
-  font-size:23px;
-  margin-bottom:6px;
-}
-
-.welcome p{
-  font-size:13px;
-  color:#e5f5ff;
-}
-
-/* BOARD */
-
-.board-section{
-  padding:20px 18px 5px;
-}
-
-.board{
-  width:100%;
-  max-width:310px;
-  aspect-ratio:1;
-  margin:auto;
-  background:white;
-  border:5px solid white;
-  border-radius:17px;
-  box-shadow:0 5px 20px #2465a52b;
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  grid-template-rows:1fr 1fr 1fr;
-  overflow:hidden;
-}
-
-.home{
-  display:grid;
-  place-items:center;
-  padding:13px;
-}
-
-.home-inner{
-  background:white;
-  width:100%;
-  height:100%;
-  border-radius:12px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  grid-template-rows:1fr 1fr;
-  place-items:center;
-  padding:10px;
-  gap:8px;
-}
-
-.piece{
-  width:22px;
-  height:22px;
-  border-radius:50%;
-  border:3px solid #ffffff;
-  box-shadow:0 3px 5px #0003;
-}
-
-.red{background:#ed343b}
-.green{background:#24b968}
-.yellow{background:#ffcf32}
-.blue{background:#2989ed}
-
-.red-bg{background:#ed424b}
-.green-bg{background:#22b96a}
-.yellow-bg{background:#ffcd36}
-.blue-bg{background:#2989ed}
-
-.track{
-  background:#ffffff;
-  display:grid;
-  place-items:center;
-  border:1px solid #e5eaf0;
-}
-
-.track span{
-  width:65%;
-  height:65%;
-  border-radius:4px;
-  background:#f0f2f5;
-}
-
-.track .red{background:#f6a4a7}
-.track .green{background:#a5e7c4}
-.track .yellow{background:#ffe8a0}
-.track .blue{background:#a6d0fb}
-
-.center{
-  background:conic-gradient(
-    #ed424b 0deg 90deg,
-    #24b968 90deg 180deg,
-    #2989ed 180deg 270deg,
-    #ffcd36 270deg 360deg
-  );
-  display:grid;
-  place-items:center;
-  font-size:32px;
-  text-shadow:0 2px 4px #0003;
-}
-
-/* PLAY */
-
-.play-section{
-  padding:17px 18px;
+.mode-title{
   text-align:center;
-}
-
-.play-btn{
-  width:100%;
-  background:linear-gradient(180deg,#ffdf42,#ffae17);
-  border:none;
-  border-bottom:5px solid #dc8410;
-  border-radius:17px;
-  padding:17px;
-  color:#713d00;
-  font-size:23px;
+  font-size:30px;
   font-weight:900;
-  box-shadow:0 5px 12px #e9a41d45;
-  cursor:pointer;
+  margin:12px 0 25px;
+  text-shadow:0 3px 3px #1555a0;
 }
 
-.play-btn:active{
-  transform:translateY(3px);
-  border-bottom-width:2px;
-}
+/* MODE CARDS */
 
-.play-sub{
-  color:#7a8ba2;
-  font-size:12px;
-  margin-top:9px;
-}
-
-/* QUICK MODES */
-
-.section{
-  padding:8px 18px;
-}
-
-.section-heading{
-  font-size:18px;
-  font-weight:800;
-  margin-bottom:14px;
-}
-
-.modes{
+.mode-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
 }
 
-.mode{
-  border:none;
-  border-radius:17px;
-  padding:17px 10px;
+.mode-card{
+  min-width:0;
+  height:125px;
+  position:relative;
+  border:3px solid #b6dcff;
+  border-radius:19px;
+  background:linear-gradient(160deg,#c7e6ff,#6ba9ef 65%,#4185d7);
+  box-shadow:0 5px 0 #2762aa;
   color:white;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  padding:10px 3px;
+}
+
+.mode-card.active{
+  border:4px solid #ffe02e;
+  background:linear-gradient(160deg,#81d4ff,#2689f6 70%,#1262c7);
+  box-shadow:
+    0 5px 0 #9a5d00,
+    0 0 12px #ffdf39;
+}
+
+.mode-icon{
+  position:absolute;
+  top:4px;
+  font-size:48px;
+  filter:drop-shadow(0 4px 3px #17477b);
+}
+
+.mode-card strong{
+  font-size:16px;
+  text-shadow:0 2px 2px #2261a3;
+}
+
+.tick{
+  display:none;
+  position:absolute;
+  right:2px;
+  bottom:0;
+  color:#a45b00;
+  background:#ffdb29;
+  font-size:20px;
+  font-weight:bold;
+  border-radius:8px 0 8px 0;
+  padding:1px 5px;
+}
+
+.mode-card.active .tick{
+  display:block;
+}
+
+/* PLAYER SELECT */
+
+.player-title{
   text-align:center;
-  min-height:112px;
-  box-shadow:0 4px 8px #0001;
+  font-size:17px;
+  margin:23px 0 10px;
+  font-weight:bold;
+}
+
+.player-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+
+.player-card{
+  height:75px;
+  background:linear-gradient(180deg,#e0f0ff,#8bbdf2);
+  border:3px solid #c9e4ff;
+  border-radius:16px;
+  color:white;
+  font-size:30px;
+  font-weight:900;
+  text-shadow:0 2px 3px #3674ad;
+  box-shadow:0 5px 0 #2864a7;
+  position:relative;
   cursor:pointer;
 }
 
-.mode:active{
-  transform:scale(.97);
+.player-card.active{
+  border:4px solid #ffdb24;
+  background:linear-gradient(180deg,#72c5ff,#1476e9);
+  box-shadow:0 5px 0 #a35d00,0 0 10px #ffdf37;
 }
 
-.mode .emoji{
-  font-size:31px;
-  margin-bottom:8px;
+.player-card .tick{
+  font-size:15px;
 }
 
-.mode h3{
-  font-size:14px;
+/* START */
+
+.start-button{
+  width:100%;
+  height:75px;
+  margin-top:22px;
+  border:3px solid #fff0a0;
+  border-radius:17px;
+  background:linear-gradient(180deg,#ffef65,#ffbd00 70%,#f49a00);
+  color:white;
+  font-size:27px;
+  font-weight:900;
+  text-shadow:0 3px 2px #b66c00;
+  box-shadow:0 6px 0 #b46b00,0 8px 15px #194f9566;
+  cursor:pointer;
 }
 
-.mode p{
-  font-size:10px;
-  margin-top:5px;
-  opacity:.85;
-}
-
-.mode.online{
-  background:linear-gradient(135deg,#7650d9,#a15bea);
-}
-
-.mode.computer{
-  background:linear-gradient(135deg,#11a875,#29c995);
-}
-
-.mode.local{
-  background:linear-gradient(135deg,#f18b2b,#ffc04c);
-}
-
-.mode.friends{
-  background:linear-gradient(135deg,#ef536a,#ff8290);
+.start-button:active{
+  transform:translateY(4px);
+  box-shadow:0 2px 0 #b46b00;
 }
 
 /* FOOTER */
 
-.bottom{
+.bottom-nav{
   position:fixed;
   bottom:0;
   left:50%;
   transform:translateX(-50%);
   width:100%;
   max-width:480px;
-  height:68px;
-  background:white;
+  height:76px;
+  background:linear-gradient(180deg,#1956a8,#12448e);
+  border-top:2px solid #3985d9;
   display:flex;
   justify-content:space-around;
   align-items:center;
-  box-shadow:0 -3px 15px #0000000d;
   z-index:5;
 }
 
-.nav{
-  border:none;
+.nav-item{
   background:none;
-  color:#8594a9;
-  font-size:11px;
+  border:0;
+  color:#d5eaff;
+  font-size:12px;
   display:flex;
   flex-direction:column;
   align-items:center;
   gap:4px;
-  cursor:pointer;
 }
 
-.nav span{
-  font-size:23px;
+.nav-item span{
+  font-size:26px;
 }
 
-.nav.active{
-  color:#1689e9;
-  font-weight:bold;
+.nav-item.active{
+  color:#ffe16b;
 }
 
 /* POPUP */
 
 .overlay{
+  display:none;
   position:fixed;
   inset:0;
-  background:#15213b99;
   z-index:10;
-  display:none;
+  background:#061c46b8;
   align-items:center;
   justify-content:center;
   padding:18px;
@@ -322,99 +332,74 @@ body{
 
 .popup{
   width:100%;
-  max-width:390px;
-  background:white;
+  max-width:380px;
+  background:linear-gradient(160deg,#f5fbff,#cce4ff);
+  color:#174c89;
+  border:3px solid #72b8ff;
   border-radius:22px;
-  padding:22px;
-  box-shadow:0 10px 35px #0003;
+  padding:20px;
+  box-shadow:0 10px 30px #0005;
 }
 
-.popup-top{
+.popup-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
   margin-bottom:8px;
 }
 
-.popup h2{
+.popup-head h2{
   font-size:21px;
 }
 
 .close{
-  border:none;
-  background:#edf2f8;
+  border:0;
+  background:#d8eaff;
   border-radius:50%;
   width:32px;
   height:32px;
-  font-size:20px;
-  color:#53647a;
+  font-size:22px;
+  color:#174c89;
 }
 
-.desc{
+.popup p{
+  color:#52769b;
   font-size:13px;
-  color:#8290a3;
-  margin-bottom:17px;
+  margin-bottom:15px;
 }
 
 .popup input{
   width:100%;
   padding:14px;
-  border:1.5px solid #dce5ef;
-  background:#f7faff;
+  border:2px solid #b7d7f8;
   border-radius:11px;
+  background:white;
   font-size:15px;
   margin-bottom:12px;
   outline:none;
 }
 
-.popup input:focus{
-  border-color:#1689e9;
-}
-
 .popup-btn{
   width:100%;
   padding:14px;
-  border:none;
-  background:#1689e9;
-  color:white;
+  background:linear-gradient(#ffdf50,#f8a900);
+  border:0;
   border-radius:11px;
-  font-size:15px;
+  color:white;
+  font-size:16px;
   font-weight:bold;
   margin-bottom:10px;
+  text-shadow:0 2px 2px #9b6200;
 }
 
-.secondary{
-  background:#eef4ff;
-  color:#2374c7;
-}
-
-.counts{
-  display:flex;
-  gap:8px;
-  margin-bottom:15px;
-}
-
-.counts button{
-  flex:1;
-  padding:12px 3px;
-  border:1px solid #d9e4f0;
-  background:#f4f8ff;
-  border-radius:9px;
-  font-weight:bold;
-  color:#44556d;
-}
-
-.counts button.selected{
-  background:#1689e9;
-  color:white;
-  border-color:#1689e9;
+.popup-btn.secondary{
+  background:linear-gradient(#62b6ff,#1673d4);
 }
 
 #message{
   font-size:12px;
-  color:#e15a48;
-  margin-top:5px;
   text-align:center;
+  color:#d14a3b;
 }
 </style>
 </head>
@@ -424,188 +409,119 @@ body{
 <div class="app">
 
 <header class="header">
-
-  <div class="top">
-    <div class="brand">BHUTU <span>LUDO</span></div>
-    <div class="profile">👤</div>
+  <h1>Bhutu Ludo</h1>
+  <div class="header-actions">
+    <span>♧</span>
+    <span>⌕</span>
   </div>
-
-  <div class="welcome">
-    <h2>Ready to Play? 🎲</h2>
-    <p>Roll the dice and rule the board!</p>
-  </div>
-
 </header>
 
-<section class="board-section">
+<div class="banner">
+  <div>
+    <h2>PLAY WITH<br>YOUR FRIENDS!</h2>
+    <p>Roll • Play • Win</p>
+  </div>
+  <div class="banner-icon">🏆🎲</div>
+</div>
 
-  <div class="board">
+<main class="main-panel">
 
-    <div class="home red-bg">
-      <div class="home-inner">
-        <div class="piece red"></div>
-        <div class="piece red"></div>
-        <div class="piece red"></div>
-        <div class="piece red"></div>
-      </div>
+  <div class="game-logo">
+    <div class="logo-pieces">
+      <span>🔵</span>
+      <span>🟢</span>
+      <span>🟡</span>
+      <span>🔴</span>
     </div>
+    <div class="logo-dice">🎲</div>
+    <h1>LUDO</h1>
+  </div>
 
-    <div class="track">
-      <span class="green"></span>
-    </div>
+  <div class="mode-title">Game Mode 🎮</div>
 
-    <div class="home green-bg">
-      <div class="home-inner">
-        <div class="piece green"></div>
-        <div class="piece green"></div>
-        <div class="piece green"></div>
-        <div class="piece green"></div>
-      </div>
-    </div>
+  <div class="mode-grid">
 
-    <div class="track">
-      <span class="red"></span>
-    </div>
+    <button class="mode-card active" data-mode="Classical">
+      <span class="mode-icon">🎲</span>
+      <strong>Classical</strong>
+      <span class="tick">✓</span>
+    </button>
 
-    <div class="center">🎲</div>
+    <button class="mode-card" data-mode="Computer">
+      <span class="mode-icon">🤖</span>
+      <strong>Computer</strong>
+      <span class="tick">✓</span>
+    </button>
 
-    <div class="track">
-      <span class="yellow"></span>
-    </div>
-
-    <div class="home blue-bg">
-      <div class="home-inner">
-        <div class="piece blue"></div>
-        <div class="piece blue"></div>
-        <div class="piece blue"></div>
-        <div class="piece blue"></div>
-      </div>
-    </div>
-
-    <div class="track">
-      <span class="blue"></span>
-    </div>
-
-    <div class="home yellow-bg">
-      <div class="home-inner">
-        <div class="piece yellow"></div>
-        <div class="piece yellow"></div>
-        <div class="piece yellow"></div>
-        <div class="piece yellow"></div>
-      </div>
-    </div>
+    <button class="mode-card" data-mode="Friends">
+      <span class="mode-icon">👫</span>
+      <strong>Friends</strong>
+      <span class="tick">✓</span>
+    </button>
 
   </div>
 
-</section>
+  <div class="player-title">Select Players</div>
 
-<section class="play-section">
-  <button class="play-btn" onclick="openPlay()">
-    ▶ PLAY NOW
+  <div class="player-grid">
+
+    <button class="player-card active" data-players="2">
+      2P <span class="tick">✓</span>
+    </button>
+
+    <button class="player-card" data-players="3">
+      3P <span class="tick">✓</span>
+    </button>
+
+    <button class="player-card" data-players="4">
+      4P <span class="tick">✓</span>
+    </button>
+
+  </div>
+
+  <button class="start-button" id="startButton">
+    Start Playing
   </button>
-  <p class="play-sub">Choose your game and start playing!</p>
-</section>
 
-<section class="section">
+</main>
 
-  <div class="section-heading">🎮 Game Modes</div>
+</div>
 
-  <div class="modes">
+<!-- BOTTOM NAVIGATION -->
 
-    <button class="mode online" onclick="openRoom()">
-      <div class="emoji">🌐</div>
-      <h3>Online Friends</h3>
-      <p>Play with your friends</p>
-    </button>
-
-    <button class="mode computer" onclick="soon()">
-      <div class="emoji">🤖</div>
-      <h3>VS Computer</h3>
-      <p>Challenge AI players</p>
-    </button>
-
-    <button class="mode local" onclick="soon()">
-      <div class="emoji">👥</div>
-      <h3>Local Play</h3>
-      <p>Play on one device</p>
-    </button>
-
-    <button class="mode friends" onclick="openRoom()">
-      <div class="emoji">🏠</div>
-      <h3>Private Room</h3>
-      <p>Invite your friends</p>
-    </button>
-
-  </div>
-
-</section>
-
-<div class="bottom">
-
-  <button class="nav active">
+<nav class="bottom-nav">
+  <button class="nav-item active">
     <span>🏠</span>Home
   </button>
 
-  <button class="nav" onclick="soon()">
+  <button class="nav-item" onclick="alert('Friends feature coming soon!')">
     <span>👥</span>Friends
   </button>
 
-  <button class="nav" onclick="soon()">
-    <span>🏆</span>Rewards
-  </button>
-
-  <button class="nav" onclick="soon()">
+  <button class="nav-item" onclick="alert('Profile coming soon!')">
     <span>👤</span>Profile
   </button>
+</nav>
 
-</div>
-
-</div>
-
-<!-- PLAY POPUP -->
-
-<div class="overlay" id="playModal">
-  <div class="popup">
-
-    <div class="popup-top">
-      <h2>🎮 Choose Players</h2>
-      <button class="close" onclick="closeModal('playModal')">×</button>
-    </div>
-
-    <p class="desc">How many players want to play?</p>
-
-    <div class="counts">
-      <button class="selected" onclick="selectCount(2,this)">2 Players</button>
-      <button onclick="selectCount(3,this)">3 Players</button>
-      <button onclick="selectCount(4,this)">4 Players</button>
-    </div>
-
-    <button class="popup-btn" onclick="openRoom()">
-      Continue to Online Room
-    </button>
-
-  </div>
-</div>
-
-<!-- ROOM POPUP -->
+<!-- FRIENDS ROOM -->
 
 <div class="overlay" id="roomModal">
   <div class="popup">
 
-    <div class="popup-top">
-      <h2>🏠 Play With Friends</h2>
-      <button class="close" onclick="closeModal('roomModal')">×</button>
+    <div class="popup-head">
+      <h2>🏠 Friends Room</h2>
+      <button class="close" onclick="closeRoom()">×</button>
     </div>
 
-    <p class="desc">Enter your name and create or join a room.</p>
+    <p>Play together in a private room.</p>
 
-    <input id="name" placeholder="Enter your name" maxlength="16">
+    <input id="playerName" placeholder="Enter your name" maxlength="16">
 
     <button class="popup-btn" onclick="createRoom()">
-      + Create Room
+      Create Room
     </button>
 
-    <input id="code" placeholder="Enter Room Code">
+    <input id="roomCode" placeholder="Enter Room Code">
 
     <button class="popup-btn secondary" onclick="joinRoom()">
       Join Room
@@ -618,60 +534,74 @@ body{
 
 <script>
 
-let playerCount=2;
+let selectedMode="Classical";
+let selectedPlayers=2;
 
-function openPlay(){
-  document.getElementById('playModal').classList.add('show');
-}
+document.querySelectorAll('.mode-card').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.mode-card').forEach(b=>{
+      b.classList.remove('active');
+    });
 
-function openRoom(){
-  closeModal('playModal');
-  document.getElementById('roomModal').classList.add('show');
-}
-
-function closeModal(id){
-  document.getElementById(id).classList.remove('show');
-}
-
-function selectCount(n,btn){
-  playerCount=n;
-
-  document.querySelectorAll('.counts button').forEach(b=>{
-    b.classList.remove('selected');
+    button.classList.add('active');
+    selectedMode=button.dataset.mode;
   });
+});
 
-  btn.classList.add('selected');
+document.querySelectorAll('.player-card').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.player-card').forEach(b=>{
+      b.classList.remove('active');
+    });
+
+    button.classList.add('active');
+    selectedPlayers=Number(button.dataset.players);
+  });
+});
+
+document.getElementById('startButton').addEventListener('click',()=>{
+
+  if(selectedMode==="Friends"){
+    document.getElementById('roomModal').classList.add('show');
+    return;
+  }
+
+  alert(
+    selectedMode+" Mode selected\n"+
+    selectedPlayers+" Players\n\n"+
+    "Gameplay will be connected in the next update."
+  );
+
+});
+
+function closeRoom(){
+  document.getElementById('roomModal').classList.remove('show');
 }
 
 function createRoom(){
-  const name=document.getElementById('name').value.trim();
+  const name=document.getElementById('playerName').value.trim();
 
   if(!name){
-    document.getElementById('message').textContent=
-      'Please enter your name.';
+    document.getElementById('message').textContent="Please enter your name.";
     return;
   }
 
   document.getElementById('message').textContent=
-    'Room creation will be activated in the multiplayer update.';
+    "Online room system will be connected in the next update.";
 }
 
 function joinRoom(){
-  const name=document.getElementById('name').value.trim();
-  const code=document.getElementById('code').value.trim();
+  const name=document.getElementById('playerName').value.trim();
+  const code=document.getElementById('roomCode').value.trim();
 
   if(!name || !code){
     document.getElementById('message').textContent=
-      'Please enter name and room code.';
+      "Please enter your name and room code.";
     return;
   }
 
   document.getElementById('message').textContent=
-    'Room joining will be activated in the multiplayer update.';
-}
-
-function soon(){
-  alert('This feature will be available in an upcoming update!');
+    "Online room system will be connected in the next update.";
 }
 
 </script>
