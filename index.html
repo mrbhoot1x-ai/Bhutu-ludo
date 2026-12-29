@@ -207,8 +207,6 @@ body{
  cursor:pointer;
 }
 
-/* NAVIGATION */
-
 .bottom-nav{
  position:fixed;
  bottom:0;
@@ -238,8 +236,6 @@ body{
 
 .nav-item span{font-size:25px}
 .nav-item.active{color:#ffe16b}
-
-/* POPUP */
 
 .overlay{
  display:none;
@@ -283,6 +279,7 @@ body{
  height:33px;
  font-size:22px;
  color:#174c89;
+ cursor:pointer;
 }
 
 .popup p{
@@ -313,10 +310,15 @@ body{
  font-weight:bold;
  margin-bottom:10px;
  text-shadow:0 2px 2px #9b6200;
+ cursor:pointer;
 }
 
 .popup-btn.secondary{
  background:linear-gradient(#62b6ff,#1673d4);
+}
+
+.popup-btn.danger{
+ background:linear-gradient(#ff7777,#d92c2c);
 }
 
 .popup-btn:disabled{opacity:.5}
@@ -363,7 +365,6 @@ body{
  margin:12px 0;
  font-size:12px;
 }
-
 </style>
 </head>
 
@@ -398,7 +399,6 @@ body{
  <div class="heading">Game Mode 🎮</div>
 
  <div class="mode-grid">
-
   <button class="mode-card active" data-mode="Classical">
    <span class="mode-icon">🎲</span>
    <strong>Classical</strong>
@@ -416,25 +416,20 @@ body{
    <strong>Friends</strong>
    <span class="tick">✓</span>
   </button>
-
  </div>
 
  <div class="player-title">Select Players</div>
 
  <div class="player-grid">
-
   <button class="player-card active" data-players="2">
    2P <span class="tick">✓</span>
   </button>
-
   <button class="player-card" data-players="3">
    3P <span class="tick">✓</span>
   </button>
-
   <button class="player-card" data-players="4">
    4P <span class="tick">✓</span>
   </button>
-
  </div>
 
  <button class="start-button" id="startButton">
@@ -450,10 +445,9 @@ body{
  <button class="nav-item"><span>👤</span>Profile</button>
 </nav>
 
-<!-- ROOM POPUP -->
+<!-- FRIENDS ROOM -->
 
 <div class="overlay" id="roomModal">
-
  <div class="popup">
 
   <div class="popup-head">
@@ -467,13 +461,13 @@ body{
 
    <input id="playerName" placeholder="Enter your name" maxlength="16">
 
-   <button class="popup-btn" id="createBtn" onclick="createRoom()">
+   <button class="popup-btn" onclick="createRoom()">
     + Create Room
    </button>
 
    <input id="roomCode" placeholder="Enter Room Code" maxlength="5" inputmode="numeric">
 
-   <button class="popup-btn secondary" id="joinBtn" onclick="joinRoom()">
+   <button class="popup-btn secondary" onclick="joinRoom()">
     Join Room
    </button>
 
@@ -499,12 +493,22 @@ body{
 
    <div class="waiting" id="waitingText"></div>
 
-   <button class="popup-btn" id="startGameBtn" onclick="startRoomGame()" style="display:none">
+   <button class="popup-btn" id="startGameBtn"
+    onclick="startRoomGame()" style="display:none">
     Start Game
    </button>
 
-  </div>
+   <button class="popup-btn danger" id="closeRoomBtn"
+    onclick="closeMyRoom()" style="display:none">
+    ✖ Close Room
+   </button>
 
+   <button class="popup-btn danger" id="leaveRoomBtn"
+    onclick="leaveMyRoom()" style="display:none">
+    🚪 Leave Room
+   </button>
+
+  </div>
  </div>
 </div>
 
@@ -517,13 +521,15 @@ let peer=null;
 let host=false;
 let myIndex=-1;
 let roomCode="";
+
 let players=[];
 let hostConnections=[];
 let hostConn=null;
+let leaving=false;
 
 const $=id=>document.getElementById(id);
 
-/* MODE SELECTION */
+/* MODE */
 
 document.querySelectorAll('.mode-card').forEach(btn=>{
  btn.onclick=()=>{
@@ -541,13 +547,11 @@ document.querySelectorAll('.player-card').forEach(btn=>{
  };
 });
 
-/* OPEN ROOM */
-
 $('startButton').onclick=()=>{
  if(selectedMode==="Friends"){
   openRoom();
  }else{
-  alert(selectedMode+" mode selected. Game board will be added in the next update.");
+  alert(selectedMode+" mode gameplay is coming soon!");
  }
 };
 
@@ -563,14 +567,52 @@ function message(text){
  $('message').textContent=text;
 }
 
-function setLobby(){
- $('roomForm').style.display='none';
- $('lobby').style.display='block';
- $('displayCode').textContent=roomCode;
- renderPlayers();
+/* RESET */
+
+function resetRoom(text){
+
+ const oldPeer=peer;
+
+ peer=null;
+ host=false;
+ myIndex=-1;
+ roomCode="";
+ players=[];
+ hostConnections=[];
+ hostConn=null;
+ leaving=false;
+
+ if(oldPeer){
+  try{oldPeer.destroy();}catch(e){}
+ }
+
+ $('roomForm').style.display='block';
+ $('lobby').style.display='none';
+
+ $('roomCode').value='';
+ $('playerName').value='';
+
+ $('closeRoomBtn').style.display='none';
+ $('leaveRoomBtn').style.display='none';
+
+ $('message').textContent=text;
+
 }
 
-/* RENDER PLAYERS */
+/* LOBBY */
+
+function setLobby(){
+
+ $('roomForm').style.display='none';
+ $('lobby').style.display='block';
+
+ $('displayCode').textContent=roomCode;
+
+ $('closeRoomBtn').style.display=host?'block':'none';
+ $('leaveRoomBtn').style.display=host?'none':'block';
+
+ renderPlayers();
+}
 
 function renderPlayers(){
 
@@ -586,27 +628,27 @@ function renderPlayers(){
  $('waitingText').textContent=
  players.length+'/'+selectedPlayers+' Players Connected';
 
- $('startGameBtn').style.display=
- host?'block':'none';
+ $('startGameBtn').style.display=host?'block':'none';
 
  $('startGameBtn').disabled=
  players.length<selectedPlayers;
 
 }
 
-/* BROADCAST */
+/* HOST BROADCAST */
 
 function broadcastRoom(){
 
- const state={
-  type:'roomState',
-  players:players.map(p=>({name:p.name})),
-  roomCode:roomCode,
-  maxPlayers:selectedPlayers
- };
-
- hostConnections.forEach(c=>{
-  if(c.open)c.send(state);
+ hostConnections.forEach(conn=>{
+  if(conn.open){
+   conn.send({
+    type:'roomState',
+    players:players.map(p=>({name:p.name})),
+    roomCode:roomCode,
+    maxPlayers:selectedPlayers,
+    myIndex:conn.myIndex
+   });
+  }
  });
 
  renderPlayers();
@@ -624,22 +666,22 @@ function createRoom(){
  }
 
  if(peer){
-  message('A connection is already active.');
+  message('Already connected.');
   return;
  }
 
  if(!window.Peer){
-  message('Internet connection or PeerJS unavailable.');
+  message('PeerJS not loaded. Check internet.');
   return;
  }
-
- message('Creating room...');
 
  host=true;
  myIndex=0;
  players=[{name:name}];
 
  roomCode=String(Math.floor(10000+Math.random()*90000));
+
+ message('Creating room...');
 
  peer=new Peer('bhutu-ludo-'+roomCode);
 
@@ -652,49 +694,40 @@ function createRoom(){
 
   conn.on('data',data=>{
 
-   if(data.type!=='join')return;
+   if(data.type==='join'){
 
-   if(conn.myIndex!==undefined)return;
+    if(conn.myIndex!==undefined)return;
 
-   if(players.length>=selectedPlayers){
-    conn.send({type:'full'});
-    conn.close();
-    return;
+    if(players.length>=selectedPlayers){
+     conn.send({type:'full'});
+     conn.close();
+     return;
+    }
+
+    conn.myIndex=players.length;
+
+    players.push({
+     name:String(data.name||'Player').slice(0,16)
+    });
+
+    hostConnections.push(conn);
+
+    conn.send({
+     type:'joined',
+     index:conn.myIndex
+    });
+
+    broadcastRoom();
    }
 
-   conn.myIndex=players.length;
-
-   players.push({
-    name:String(data.name||'Player').slice(0,16)
-   });
-
-   hostConnections.push(conn);
-
-   conn.send({
-    type:'joined',
-    index:conn.myIndex
-   });
-
-   broadcastRoom();
+   if(data.type==='leave'){
+    removePlayer(conn);
+   }
 
   });
 
   conn.on('close',()=>{
-
-   if(conn.myIndex===undefined)return;
-
-   const index=conn.myIndex;
-
-   players.splice(index,1);
-
-   hostConnections=hostConnections.filter(c=>c!==conn);
-
-   hostConnections.forEach(c=>{
-    if(c.myIndex>index)c.myIndex--;
-   });
-
-   broadcastRoom();
-
+   removePlayer(conn);
   });
 
  });
@@ -703,6 +736,29 @@ function createRoom(){
   message('Room error: '+e.type);
  });
 
+}
+
+/* REMOVE PLAYER */
+
+function removePlayer(conn){
+
+ if(conn.myIndex===undefined)return;
+
+ const index=conn.myIndex;
+
+ conn.myIndex=undefined;
+
+ players.splice(index,1);
+
+ hostConnections=hostConnections.filter(c=>c!==conn);
+
+ hostConnections.forEach(c=>{
+  if(c.myIndex>index){
+   c.myIndex--;
+  }
+ });
+
+ broadcastRoom();
 }
 
 /* JOIN ROOM */
@@ -718,24 +774,24 @@ function joinRoom(){
  }
 
  if(!/^\d{5}$/.test(code)){
-  message('Enter a valid 5-digit room code.');
+  message('Invalid 5-digit room code.');
   return;
  }
 
  if(peer){
-  message('A connection is already active.');
+  message('Already connected.');
   return;
  }
 
  if(!window.Peer){
-  message('Internet connection or PeerJS unavailable.');
+  message('PeerJS not loaded.');
   return;
  }
 
- message('Connecting to room...');
-
  host=false;
  roomCode=code;
+
+ message('Connecting to room...');
 
  peer=new Peer();
 
@@ -760,22 +816,32 @@ function joinRoom(){
 
    if(data.type==='joined'){
     myIndex=data.index;
-    message('Successfully joined!');
     setLobby();
+    message('Successfully joined!');
    }
 
    if(data.type==='roomState'){
+
     players=data.players;
     roomCode=data.roomCode;
-    selectedPlayers=data.maxPlayers||selectedPlayers;
+    selectedPlayers=data.maxPlayers;
+    myIndex=data.myIndex;
+
     $('displayCode').textContent=roomCode;
+
     renderPlayers();
+   }
+
+   if(data.type==='roomClosed'){
+    resetRoom('Host has closed the room.');
    }
 
   });
 
   conn.on('close',()=>{
-   message('Host disconnected from room.');
+   if(!leaving && peer){
+    resetRoom('Host disconnected from room.');
+   }
   });
 
  });
@@ -786,32 +852,92 @@ function joinRoom(){
 
 }
 
-/* COPY ROOM CODE */
+/* COPY CODE */
 
 function copyCode(){
 
  if(navigator.clipboard){
   navigator.clipboard.writeText(roomCode)
-   .then(()=>message('Room code copied!'))
-   .catch(()=>message('Room Code: '+roomCode));
+  .then(()=>message('Room code copied!'))
+  .catch(()=>message('Room Code: '+roomCode));
  }else{
   message('Room Code: '+roomCode);
  }
 
 }
 
-/* NEXT UPDATE GAME START */
+/* CLOSE ROOM - HOST */
+
+function closeMyRoom(){
+
+ if(!host||!peer)return;
+
+ if(!confirm('Are you sure you want to close this room?'))return;
+
+ const oldPeer=peer;
+
+ leaving=true;
+
+ hostConnections.forEach(conn=>{
+  if(conn.open){
+   try{
+    conn.send({type:'roomClosed'});
+   }catch(e){}
+  }
+ });
+
+ hostConnections=[];
+
+ peer=null;
+ host=false;
+
+ setTimeout(()=>{
+  try{oldPeer.destroy();}catch(e){}
+ },400);
+
+ resetRoom('Room closed successfully.');
+
+}
+
+/* LEAVE ROOM - PLAYER */
+
+function leaveMyRoom(){
+
+ if(host||!peer)return;
+
+ if(!confirm('Are you sure you want to leave this room?'))return;
+
+ leaving=true;
+
+ const oldPeer=peer;
+
+ if(hostConn&&hostConn.open){
+  try{
+   hostConn.send({type:'leave'});
+  }catch(e){}
+  hostConn.close();
+ }
+
+ peer=null;
+
+ try{oldPeer.destroy();}catch(e){}
+
+ resetRoom('You left the room.');
+
+}
+
+/* START GAME - NEXT UPDATE */
 
 function startRoomGame(){
 
  if(!host)return;
 
  if(players.length<selectedPlayers){
-  message('Waiting for more players.');
+  message('Waiting for players.');
   return;
  }
 
- alert('Room is ready! Actual Ludo gameplay will be connected in the next update.');
+ alert('Room ready! Actual Ludo gameplay will be added in the next update.');
 
 }
 
