@@ -2,405 +2,368 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#1261bd">
 <title>Bhutu Ludo</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
-  font-family:Arial,sans-serif;
-  background:#1255ad;
-  color:white;
-  min-height:100vh;
+ font-family:Arial,sans-serif;
+ background:#1255ad;
+ color:white;
+ min-height:100vh;
 }
 
 .app{
-  width:100%;
-  max-width:480px;
-  min-height:100vh;
-  margin:auto;
-  padding-bottom:90px;
-  background:
-    radial-gradient(ellipse at 50% 40%,#3999f8 0%,transparent 55%),
-    linear-gradient(160deg,#187bd6,#1749a4 75%);
+ max-width:480px;
+ min-height:100vh;
+ margin:auto;
+ padding-bottom:85px;
+ background:radial-gradient(ellipse at 50% 40%,#3999f8,transparent 55%),linear-gradient(160deg,#187bd6,#1749a4);
 }
-
-/* HEADER */
 
 .header{
-  padding:25px 20px 18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+ padding:23px 20px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
 
-.header h1{
-  font-size:27px;
-  font-weight:500;
-}
-
-.header-actions{
-  display:flex;
-  gap:18px;
-  font-size:27px;
-}
-
-/* BANNER */
+.header h1{font-size:27px}
+.header span{font-size:27px}
 
 .banner{
-  margin:5px 18px 25px;
-  height:112px;
-  border-radius:19px;
-  overflow:hidden;
-  background:
-    radial-gradient(circle at 80% 40%,#ffdd76,transparent 25%),
-    linear-gradient(110deg,#4c210c,#c87916,#4b220e);
-  border:2px solid #eab65c;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:15px;
-  box-shadow:0 5px 15px #092d6655;
+ margin:5px 18px 24px;
+ height:110px;
+ border-radius:19px;
+ background:linear-gradient(110deg,#54220c,#c87916,#54220c);
+ border:2px solid #eab65c;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:15px;
+ box-shadow:0 5px 15px #092d6655;
 }
 
 .banner h2{
-  color:#ffe77c;
-  font-size:22px;
-  line-height:1.2;
-  font-weight:900;
-  text-shadow:2px 3px 2px #702d00;
+ color:#ffe77c;
+ font-size:23px;
+ text-shadow:2px 3px 2px #702d00;
 }
 
-.banner p{
-  color:white;
-  font-size:11px;
-  margin-top:7px;
+.banner p{font-size:12px;margin-top:6px}
+.banner-icon{font-size:60px}
+
+.panel{
+ margin:0 13px;
+ padding:18px 13px 20px;
+ border-radius:28px;
+ border:4px solid #75b9ff;
+ background:radial-gradient(ellipse at top,#69b3ff,#3888ed 55%,#2771d9);
+ box-shadow:0 8px 0 #1555a7,0 12px 25px #073b8655;
 }
 
-.banner-icon{
-  font-size:65px;
-  filter:drop-shadow(0 5px 4px #0005);
+.logo{
+ height:150px;
+ position:relative;
+ text-align:center;
 }
 
-/* MAIN PANEL */
-
-.main-panel{
-  margin:0 13px;
-  padding:18px 13px 19px;
-  border-radius:28px;
-  border:4px solid #75b9ff;
-  background:
-    radial-gradient(ellipse at top,#69b3ff,#3888ed 55%,#2771d9);
-  box-shadow:
-    0 8px 0 #1555a7,
-    0 12px 25px #073b8655,
-    inset 0 0 15px #ffffff40;
-}
-
-.game-logo{
-  text-align:center;
-  height:155px;
-  position:relative;
+.logo-icons{
+ position:absolute;
+ top:4px;
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:space-around;
+ font-size:36px;
 }
 
 .logo-dice{
-  font-size:75px;
-  position:absolute;
-  top:0;
-  left:50%;
-  transform:translateX(-50%) rotate(-12deg);
-  filter:drop-shadow(0 6px 4px #154e8c);
+ position:absolute;
+ top:15px;
+ left:0;
+ right:0;
+ font-size:70px;
 }
 
-.logo-pieces{
-  position:absolute;
-  top:12px;
-  left:0;
-  right:0;
-  font-size:38px;
-  display:flex;
-  justify-content:space-around;
+.logo h1{
+ position:absolute;
+ bottom:5px;
+ left:0;
+ right:0;
+ font-size:46px;
+ font-weight:1000;
+ color:#ffe15b;
+ -webkit-text-stroke:1.5px #a34c05;
+ text-shadow:0 4px 0 #9b4600,2px 6px 5px #174b8c;
 }
 
-.game-logo h1{
-  position:absolute;
-  bottom:8px;
-  left:0;
-  right:0;
-  font-size:46px;
-  font-weight:1000;
-  color:#ffe15b;
-  -webkit-text-stroke:1.5px #a34c05;
-  text-shadow:
-    0 4px 0 #9b4600,
-    2px 6px 5px #174b8c;
-  letter-spacing:1px;
+.heading{
+ text-align:center;
+ font-size:29px;
+ font-weight:900;
+ margin:12px 0 24px;
 }
-
-/* TITLE */
-
-.mode-title{
-  text-align:center;
-  font-size:30px;
-  font-weight:900;
-  margin:12px 0 25px;
-  text-shadow:0 3px 3px #1555a0;
-}
-
-/* MODE CARDS */
 
 .mode-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
 }
 
 .mode-card{
-  min-width:0;
-  height:125px;
-  position:relative;
-  border:3px solid #b6dcff;
-  border-radius:19px;
-  background:linear-gradient(160deg,#c7e6ff,#6ba9ef 65%,#4185d7);
-  box-shadow:0 5px 0 #2762aa;
-  color:white;
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-end;
-  padding:10px 3px;
+ height:120px;
+ position:relative;
+ border:3px solid #b6dcff;
+ border-radius:18px;
+ background:linear-gradient(160deg,#c7e6ff,#6ba9ef,#4185d7);
+ color:white;
+ box-shadow:0 5px 0 #2762aa;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-end;
+ padding:10px 2px;
+ cursor:pointer;
 }
 
 .mode-card.active{
-  border:4px solid #ffe02e;
-  background:linear-gradient(160deg,#81d4ff,#2689f6 70%,#1262c7);
-  box-shadow:
-    0 5px 0 #9a5d00,
-    0 0 12px #ffdf39;
+ border:4px solid #ffe02e;
+ background:linear-gradient(160deg,#81d4ff,#2689f6,#1262c7);
+ box-shadow:0 5px 0 #9a5d00,0 0 12px #ffdf39;
 }
 
 .mode-icon{
-  position:absolute;
-  top:4px;
-  font-size:48px;
-  filter:drop-shadow(0 4px 3px #17477b);
+ position:absolute;
+ top:5px;
+ font-size:45px;
 }
 
-.mode-card strong{
-  font-size:16px;
-  text-shadow:0 2px 2px #2261a3;
-}
+.mode-card strong{font-size:14px}
 
 .tick{
-  display:none;
-  position:absolute;
-  right:2px;
-  bottom:0;
-  color:#a45b00;
-  background:#ffdb29;
-  font-size:20px;
-  font-weight:bold;
-  border-radius:8px 0 8px 0;
-  padding:1px 5px;
+ display:none;
+ position:absolute;
+ bottom:0;
+ right:2px;
+ background:#ffdb29;
+ color:#a45b00;
+ padding:2px 5px;
+ border-radius:8px 0;
+ font-weight:bold;
 }
 
-.mode-card.active .tick{
-  display:block;
-}
-
-/* PLAYER SELECT */
+.active .tick{display:block}
 
 .player-title{
-  text-align:center;
-  font-size:17px;
-  margin:23px 0 10px;
-  font-weight:bold;
+ text-align:center;
+ font-size:17px;
+ font-weight:bold;
+ margin:23px 0 11px;
 }
 
 .player-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
 }
 
 .player-card{
-  height:75px;
-  background:linear-gradient(180deg,#e0f0ff,#8bbdf2);
-  border:3px solid #c9e4ff;
-  border-radius:16px;
-  color:white;
-  font-size:30px;
-  font-weight:900;
-  text-shadow:0 2px 3px #3674ad;
-  box-shadow:0 5px 0 #2864a7;
-  position:relative;
-  cursor:pointer;
+ height:72px;
+ border:3px solid #c9e4ff;
+ border-radius:15px;
+ background:linear-gradient(#e0f0ff,#8bbdf2);
+ color:white;
+ font-size:29px;
+ font-weight:900;
+ text-shadow:0 2px 3px #3674ad;
+ box-shadow:0 5px 0 #2864a7;
+ position:relative;
+ cursor:pointer;
 }
 
 .player-card.active{
-  border:4px solid #ffdb24;
-  background:linear-gradient(180deg,#72c5ff,#1476e9);
-  box-shadow:0 5px 0 #a35d00,0 0 10px #ffdf37;
+ border:4px solid #ffdb24;
+ background:linear-gradient(#72c5ff,#1476e9);
+ box-shadow:0 5px 0 #a35d00;
 }
-
-.player-card .tick{
-  font-size:15px;
-}
-
-/* START */
 
 .start-button{
-  width:100%;
-  height:75px;
-  margin-top:22px;
-  border:3px solid #fff0a0;
-  border-radius:17px;
-  background:linear-gradient(180deg,#ffef65,#ffbd00 70%,#f49a00);
-  color:white;
-  font-size:27px;
-  font-weight:900;
-  text-shadow:0 3px 2px #b66c00;
-  box-shadow:0 6px 0 #b46b00,0 8px 15px #194f9566;
-  cursor:pointer;
+ width:100%;
+ height:72px;
+ margin-top:23px;
+ border:3px solid #fff0a0;
+ border-radius:17px;
+ background:linear-gradient(#ffef65,#ffbd00 70%,#f49a00);
+ color:white;
+ font-size:26px;
+ font-weight:900;
+ text-shadow:0 3px 2px #b66c00;
+ box-shadow:0 6px 0 #b46b00;
+ cursor:pointer;
 }
 
-.start-button:active{
-  transform:translateY(4px);
-  box-shadow:0 2px 0 #b46b00;
-}
-
-/* FOOTER */
+/* NAVIGATION */
 
 .bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:50%;
-  transform:translateX(-50%);
-  width:100%;
-  max-width:480px;
-  height:76px;
-  background:linear-gradient(180deg,#1956a8,#12448e);
-  border-top:2px solid #3985d9;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  z-index:5;
+ position:fixed;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:100%;
+ max-width:480px;
+ height:75px;
+ background:linear-gradient(#1956a8,#12448e);
+ border-top:2px solid #3985d9;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ z-index:5;
 }
 
 .nav-item{
-  background:none;
-  border:0;
-  color:#d5eaff;
-  font-size:12px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
+ background:none;
+ border:0;
+ color:#d5eaff;
+ font-size:12px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:4px;
 }
 
-.nav-item span{
-  font-size:26px;
-}
-
-.nav-item.active{
-  color:#ffe16b;
-}
+.nav-item span{font-size:25px}
+.nav-item.active{color:#ffe16b}
 
 /* POPUP */
 
 .overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:#061c46b8;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#061c46c9;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
 }
 
-.overlay.show{
-  display:flex;
-}
+.overlay.show{display:flex}
 
 .popup{
-  width:100%;
-  max-width:380px;
-  background:linear-gradient(160deg,#f5fbff,#cce4ff);
-  color:#174c89;
-  border:3px solid #72b8ff;
-  border-radius:22px;
-  padding:20px;
-  box-shadow:0 10px 30px #0005;
+ width:100%;
+ max-width:380px;
+ max-height:85vh;
+ overflow:auto;
+ background:linear-gradient(160deg,#f5fbff,#cce4ff);
+ color:#174c89;
+ border:3px solid #72b8ff;
+ border-radius:22px;
+ padding:20px;
 }
 
 .popup-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:8px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:12px;
 }
 
-.popup-head h2{
-  font-size:21px;
-}
+.popup-head h2{font-size:21px}
 
 .close{
-  border:0;
-  background:#d8eaff;
-  border-radius:50%;
-  width:32px;
-  height:32px;
-  font-size:22px;
-  color:#174c89;
+ border:0;
+ background:#d8eaff;
+ border-radius:50%;
+ width:33px;
+ height:33px;
+ font-size:22px;
+ color:#174c89;
 }
 
 .popup p{
-  color:#52769b;
-  font-size:13px;
-  margin-bottom:15px;
+ color:#52769b;
+ font-size:13px;
+ margin-bottom:13px;
 }
 
 .popup input{
-  width:100%;
-  padding:14px;
-  border:2px solid #b7d7f8;
-  border-radius:11px;
-  background:white;
-  font-size:15px;
-  margin-bottom:12px;
-  outline:none;
+ width:100%;
+ padding:14px;
+ border:2px solid #b7d7f8;
+ border-radius:11px;
+ background:white;
+ font-size:15px;
+ margin-bottom:12px;
+ outline:none;
 }
 
 .popup-btn{
-  width:100%;
-  padding:14px;
-  background:linear-gradient(#ffdf50,#f8a900);
-  border:0;
-  border-radius:11px;
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  margin-bottom:10px;
-  text-shadow:0 2px 2px #9b6200;
+ width:100%;
+ padding:14px;
+ background:linear-gradient(#ffdf50,#f8a900);
+ border:0;
+ border-radius:11px;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ margin-bottom:10px;
+ text-shadow:0 2px 2px #9b6200;
 }
 
 .popup-btn.secondary{
-  background:linear-gradient(#62b6ff,#1673d4);
+ background:linear-gradient(#62b6ff,#1673d4);
 }
 
+.popup-btn:disabled{opacity:.5}
+
 #message{
-  font-size:12px;
-  text-align:center;
-  color:#d14a3b;
+ font-size:12px;
+ text-align:center;
+ color:#d14a3b;
+ margin-top:5px;
 }
+
+.lobby{
+ display:none;
+ margin-top:12px;
+ padding:14px;
+ background:#e5f2ff;
+ border-radius:13px;
+}
+
+.code-box{
+ background:white;
+ padding:13px;
+ border-radius:10px;
+ text-align:center;
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:4px;
+ margin:10px 0;
+ color:#1673d4;
+}
+
+.player-row{
+ padding:11px;
+ margin:7px 0;
+ background:white;
+ border-radius:9px;
+ font-size:14px;
+ font-weight:bold;
+}
+
+.waiting{
+ text-align:center;
+ color:#3979b4;
+ margin:12px 0;
+ font-size:12px;
+}
+
 </style>
 </head>
 
@@ -409,127 +372,140 @@ body{
 <div class="app">
 
 <header class="header">
-  <h1>Bhutu Ludo</h1>
-  <div class="header-actions">
-    <span>♧</span>
-    <span>⌕</span>
-  </div>
+ <h1>Bhutu Ludo</h1>
+ <span>👤</span>
 </header>
 
 <div class="banner">
-  <div>
-    <h2>PLAY WITH<br>YOUR FRIENDS!</h2>
-    <p>Roll • Play • Win</p>
-  </div>
-  <div class="banner-icon">🏆🎲</div>
+ <div>
+  <h2>PLAY WITH<br>YOUR FRIENDS!</h2>
+  <p>ROLL • PLAY • WIN</p>
+ </div>
+ <div class="banner-icon">🏆🎲</div>
 </div>
 
-<main class="main-panel">
+<main class="panel">
 
-  <div class="game-logo">
-    <div class="logo-pieces">
-      <span>🔵</span>
-      <span>🟢</span>
-      <span>🟡</span>
-      <span>🔴</span>
-    </div>
-    <div class="logo-dice">🎲</div>
-    <h1>LUDO</h1>
+ <div class="logo">
+  <div class="logo-icons">
+   <span>🔵</span><span>🟢</span>
+   <span>🟡</span><span>🔴</span>
   </div>
+  <div class="logo-dice">🎲</div>
+  <h1>LUDO</h1>
+ </div>
 
-  <div class="mode-title">Game Mode 🎮</div>
+ <div class="heading">Game Mode 🎮</div>
 
-  <div class="mode-grid">
+ <div class="mode-grid">
 
-    <button class="mode-card active" data-mode="Classical">
-      <span class="mode-icon">🎲</span>
-      <strong>Classical</strong>
-      <span class="tick">✓</span>
-    </button>
-
-    <button class="mode-card" data-mode="Computer">
-      <span class="mode-icon">🤖</span>
-      <strong>Computer</strong>
-      <span class="tick">✓</span>
-    </button>
-
-    <button class="mode-card" data-mode="Friends">
-      <span class="mode-icon">👫</span>
-      <strong>Friends</strong>
-      <span class="tick">✓</span>
-    </button>
-
-  </div>
-
-  <div class="player-title">Select Players</div>
-
-  <div class="player-grid">
-
-    <button class="player-card active" data-players="2">
-      2P <span class="tick">✓</span>
-    </button>
-
-    <button class="player-card" data-players="3">
-      3P <span class="tick">✓</span>
-    </button>
-
-    <button class="player-card" data-players="4">
-      4P <span class="tick">✓</span>
-    </button>
-
-  </div>
-
-  <button class="start-button" id="startButton">
-    Start Playing
+  <button class="mode-card active" data-mode="Classical">
+   <span class="mode-icon">🎲</span>
+   <strong>Classical</strong>
+   <span class="tick">✓</span>
   </button>
+
+  <button class="mode-card" data-mode="Computer">
+   <span class="mode-icon">🤖</span>
+   <strong>Computer</strong>
+   <span class="tick">✓</span>
+  </button>
+
+  <button class="mode-card" data-mode="Friends">
+   <span class="mode-icon">👫</span>
+   <strong>Friends</strong>
+   <span class="tick">✓</span>
+  </button>
+
+ </div>
+
+ <div class="player-title">Select Players</div>
+
+ <div class="player-grid">
+
+  <button class="player-card active" data-players="2">
+   2P <span class="tick">✓</span>
+  </button>
+
+  <button class="player-card" data-players="3">
+   3P <span class="tick">✓</span>
+  </button>
+
+  <button class="player-card" data-players="4">
+   4P <span class="tick">✓</span>
+  </button>
+
+ </div>
+
+ <button class="start-button" id="startButton">
+  Start Playing
+ </button>
 
 </main>
-
 </div>
 
-<!-- BOTTOM NAVIGATION -->
-
 <nav class="bottom-nav">
-  <button class="nav-item active">
-    <span>🏠</span>Home
-  </button>
-
-  <button class="nav-item" onclick="alert('Friends feature coming soon!')">
-    <span>👥</span>Friends
-  </button>
-
-  <button class="nav-item" onclick="alert('Profile coming soon!')">
-    <span>👤</span>Profile
-  </button>
+ <button class="nav-item active"><span>🏠</span>Home</button>
+ <button class="nav-item"><span>👥</span>Friends</button>
+ <button class="nav-item"><span>👤</span>Profile</button>
 </nav>
 
-<!-- FRIENDS ROOM -->
+<!-- ROOM POPUP -->
 
 <div class="overlay" id="roomModal">
-  <div class="popup">
 
-    <div class="popup-head">
-      <h2>🏠 Friends Room</h2>
-      <button class="close" onclick="closeRoom()">×</button>
-    </div>
+ <div class="popup">
 
-    <p>Play together in a private room.</p>
+  <div class="popup-head">
+   <h2>🏠 Friends Room</h2>
+   <button class="close" onclick="closeRoom()">×</button>
+  </div>
 
-    <input id="playerName" placeholder="Enter your name" maxlength="16">
+  <p>Play Ludo together with your friends!</p>
 
-    <button class="popup-btn" onclick="createRoom()">
-      Create Room
-    </button>
+  <div id="roomForm">
 
-    <input id="roomCode" placeholder="Enter Room Code">
+   <input id="playerName" placeholder="Enter your name" maxlength="16">
 
-    <button class="popup-btn secondary" onclick="joinRoom()">
-      Join Room
-    </button>
+   <button class="popup-btn" id="createBtn" onclick="createRoom()">
+    + Create Room
+   </button>
 
-    <div id="message"></div>
+   <input id="roomCode" placeholder="Enter Room Code" maxlength="5" inputmode="numeric">
+
+   <button class="popup-btn secondary" id="joinBtn" onclick="joinRoom()">
+    Join Room
+   </button>
 
   </div>
+
+  <div id="message"></div>
+
+  <div class="lobby" id="lobby">
+
+   <h3>🎮 Room Lobby</h3>
+
+   <p style="margin-top:10px">Share this room code with friends:</p>
+
+   <div class="code-box" id="displayCode"></div>
+
+   <button class="popup-btn secondary" onclick="copyCode()">
+    📋 Copy Room Code
+   </button>
+
+   <h3 style="margin-top:12px">Players Joined</h3>
+
+   <div id="playerList"></div>
+
+   <div class="waiting" id="waitingText"></div>
+
+   <button class="popup-btn" id="startGameBtn" onclick="startRoomGame()" style="display:none">
+    Start Game
+   </button>
+
+  </div>
+
+ </div>
 </div>
 
 <script>
@@ -537,71 +513,306 @@ body{
 let selectedMode="Classical";
 let selectedPlayers=2;
 
-document.querySelectorAll('.mode-card').forEach(button=>{
-  button.addEventListener('click',()=>{
-    document.querySelectorAll('.mode-card').forEach(b=>{
-      b.classList.remove('active');
-    });
+let peer=null;
+let host=false;
+let myIndex=-1;
+let roomCode="";
+let players=[];
+let hostConnections=[];
+let hostConn=null;
 
-    button.classList.add('active');
-    selectedMode=button.dataset.mode;
-  });
+const $=id=>document.getElementById(id);
+
+/* MODE SELECTION */
+
+document.querySelectorAll('.mode-card').forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll('.mode-card').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedMode=btn.dataset.mode;
+ };
 });
 
-document.querySelectorAll('.player-card').forEach(button=>{
-  button.addEventListener('click',()=>{
-    document.querySelectorAll('.player-card').forEach(b=>{
-      b.classList.remove('active');
-    });
-
-    button.classList.add('active');
-    selectedPlayers=Number(button.dataset.players);
-  });
+document.querySelectorAll('.player-card').forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll('.player-card').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedPlayers=Number(btn.dataset.players);
+ };
 });
 
-document.getElementById('startButton').addEventListener('click',()=>{
+/* OPEN ROOM */
 
-  if(selectedMode==="Friends"){
-    document.getElementById('roomModal').classList.add('show');
-    return;
-  }
+$('startButton').onclick=()=>{
+ if(selectedMode==="Friends"){
+  openRoom();
+ }else{
+  alert(selectedMode+" mode selected. Game board will be added in the next update.");
+ }
+};
 
-  alert(
-    selectedMode+" Mode selected\n"+
-    selectedPlayers+" Players\n\n"+
-    "Gameplay will be connected in the next update."
-  );
-
-});
+function openRoom(){
+ $('roomModal').classList.add('show');
+}
 
 function closeRoom(){
-  document.getElementById('roomModal').classList.remove('show');
+ $('roomModal').classList.remove('show');
 }
+
+function message(text){
+ $('message').textContent=text;
+}
+
+function setLobby(){
+ $('roomForm').style.display='none';
+ $('lobby').style.display='block';
+ $('displayCode').textContent=roomCode;
+ renderPlayers();
+}
+
+/* RENDER PLAYERS */
+
+function renderPlayers(){
+
+ $('playerList').innerHTML='';
+
+ players.forEach((p,i)=>{
+  const div=document.createElement('div');
+  div.className='player-row';
+  div.textContent=(i+1)+'. '+p.name+(i===0?' 👑 Host':'');
+  $('playerList').appendChild(div);
+ });
+
+ $('waitingText').textContent=
+ players.length+'/'+selectedPlayers+' Players Connected';
+
+ $('startGameBtn').style.display=
+ host?'block':'none';
+
+ $('startGameBtn').disabled=
+ players.length<selectedPlayers;
+
+}
+
+/* BROADCAST */
+
+function broadcastRoom(){
+
+ const state={
+  type:'roomState',
+  players:players.map(p=>({name:p.name})),
+  roomCode:roomCode,
+  maxPlayers:selectedPlayers
+ };
+
+ hostConnections.forEach(c=>{
+  if(c.open)c.send(state);
+ });
+
+ renderPlayers();
+}
+
+/* CREATE ROOM */
 
 function createRoom(){
-  const name=document.getElementById('playerName').value.trim();
 
-  if(!name){
-    document.getElementById('message').textContent="Please enter your name.";
+ const name=$('playerName').value.trim();
+
+ if(!name){
+  message('Please enter your name.');
+  return;
+ }
+
+ if(peer){
+  message('A connection is already active.');
+  return;
+ }
+
+ if(!window.Peer){
+  message('Internet connection or PeerJS unavailable.');
+  return;
+ }
+
+ message('Creating room...');
+
+ host=true;
+ myIndex=0;
+ players=[{name:name}];
+
+ roomCode=String(Math.floor(10000+Math.random()*90000));
+
+ peer=new Peer('bhutu-ludo-'+roomCode);
+
+ peer.on('open',()=>{
+  setLobby();
+  message('Room created successfully!');
+ });
+
+ peer.on('connection',conn=>{
+
+  conn.on('data',data=>{
+
+   if(data.type!=='join')return;
+
+   if(conn.myIndex!==undefined)return;
+
+   if(players.length>=selectedPlayers){
+    conn.send({type:'full'});
+    conn.close();
     return;
-  }
+   }
 
-  document.getElementById('message').textContent=
-    "Online room system will be connected in the next update.";
+   conn.myIndex=players.length;
+
+   players.push({
+    name:String(data.name||'Player').slice(0,16)
+   });
+
+   hostConnections.push(conn);
+
+   conn.send({
+    type:'joined',
+    index:conn.myIndex
+   });
+
+   broadcastRoom();
+
+  });
+
+  conn.on('close',()=>{
+
+   if(conn.myIndex===undefined)return;
+
+   const index=conn.myIndex;
+
+   players.splice(index,1);
+
+   hostConnections=hostConnections.filter(c=>c!==conn);
+
+   hostConnections.forEach(c=>{
+    if(c.myIndex>index)c.myIndex--;
+   });
+
+   broadcastRoom();
+
+  });
+
+ });
+
+ peer.on('error',e=>{
+  message('Room error: '+e.type);
+ });
+
 }
 
+/* JOIN ROOM */
+
 function joinRoom(){
-  const name=document.getElementById('playerName').value.trim();
-  const code=document.getElementById('roomCode').value.trim();
 
-  if(!name || !code){
-    document.getElementById('message').textContent=
-      "Please enter your name and room code.";
+ const name=$('playerName').value.trim();
+ const code=$('roomCode').value.trim();
+
+ if(!name||!code){
+  message('Enter your name and room code.');
+  return;
+ }
+
+ if(!/^\d{5}$/.test(code)){
+  message('Enter a valid 5-digit room code.');
+  return;
+ }
+
+ if(peer){
+  message('A connection is already active.');
+  return;
+ }
+
+ if(!window.Peer){
+  message('Internet connection or PeerJS unavailable.');
+  return;
+ }
+
+ message('Connecting to room...');
+
+ host=false;
+ roomCode=code;
+
+ peer=new Peer();
+
+ peer.on('open',()=>{
+
+  const conn=peer.connect('bhutu-ludo-'+code);
+  hostConn=conn;
+
+  conn.on('open',()=>{
+   conn.send({
+    type:'join',
+    name:name
+   });
+  });
+
+  conn.on('data',data=>{
+
+   if(data.type==='full'){
+    message('Room is full!');
     return;
-  }
+   }
 
-  document.getElementById('message').textContent=
-    "Online room system will be connected in the next update.";
+   if(data.type==='joined'){
+    myIndex=data.index;
+    message('Successfully joined!');
+    setLobby();
+   }
+
+   if(data.type==='roomState'){
+    players=data.players;
+    roomCode=data.roomCode;
+    selectedPlayers=data.maxPlayers||selectedPlayers;
+    $('displayCode').textContent=roomCode;
+    renderPlayers();
+   }
+
+  });
+
+  conn.on('close',()=>{
+   message('Host disconnected from room.');
+  });
+
+ });
+
+ peer.on('error',e=>{
+  message('Connection error: '+e.type);
+ });
+
+}
+
+/* COPY ROOM CODE */
+
+function copyCode(){
+
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(roomCode)
+   .then(()=>message('Room code copied!'))
+   .catch(()=>message('Room Code: '+roomCode));
+ }else{
+  message('Room Code: '+roomCode);
+ }
+
+}
+
+/* NEXT UPDATE GAME START */
+
+function startRoomGame(){
+
+ if(!host)return;
+
+ if(players.length<selectedPlayers){
+  message('Waiting for more players.');
+  return;
+ }
+
+ alert('Room is ready! Actual Ludo gameplay will be connected in the next update.');
+
 }
 
 </script>
