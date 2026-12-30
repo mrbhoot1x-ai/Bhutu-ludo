@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,11 +6,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#173c72">
 <title>Ludo - Home</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#17345b;--gold:#ff9b16;--blue:#1675d5}
 body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#3d83c8 0,#1b4f89 42%,#102e59 100%);overflow-x:hidden}
-button,input{font:inherit}button{cursor:pointer}
+button,input{font:inherit}
+button{cursor:pointer}
 .app{width:min(100%,480px);min-height:100vh;margin:auto;padding:15px 14px 26px;position:relative;overflow:hidden}
 .top{height:48px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:14px}
 .brand{font-weight:1000;font-size:27px;letter-spacing:2px;text-shadow:0 3px 0 #8c4c08,0 5px 9px #061a36;color:#fff4c8}
@@ -31,62 +36,590 @@ button,input{font:inherit}button{cursor:pointer}
 .player.active{background-image:url('ic_play_num_selected.9.png');color:#fff;text-shadow:0 2px 2px #06458e}
 .player small{font-size:10px;margin-left:3px}
 .footer-note{text-align:center;color:#c5def8;font-size:10px;margin-top:13px;font-weight:600}
-/* private room page */
+
+/* PRIVATE ROOM */
 .room-page{display:none;min-height:calc(100vh - 40px)}
 .back{border:0;background:linear-gradient(#69b8f4,#1a6cbb);color:white;border:1px solid #a8d9ff;border-radius:12px;padding:9px 14px;font-weight:800;box-shadow:0 3px 0 #0b386d}
-.room-head{text-align:center;margin:20px 0 18px}.room-head h2{margin:0 0 6px;font-size:24px;text-shadow:0 3px 3px #09264b}.room-head p{margin:0;color:#d5eaff;font-size:12px}
+.room-head{text-align:center;margin:20px 0 18px}
+.room-head h2{margin:0 0 6px;font-size:24px;text-shadow:0 3px 3px #09264b}
+.room-head p{margin:0;color:#d5eaff;font-size:12px}
 .room-card{background:linear-gradient(160deg,#f9fdff,#cfe7ff);border:3px solid #55a8ed;border-radius:20px;padding:18px 16px;margin:13px 2px;color:#1c426c;box-shadow:0 6px 0 #0b3567,0 10px 20px #071d3b55}
-.room-card h3{margin:0 0 12px;font-size:18px;color:#174c86}.room-card p{font-size:12px;margin:-5px 0 13px;color:#57728e}
-.field{width:100%;height:46px;border:2px solid #9fc9ee;border-radius:11px;background:#fff;padding:0 13px;color:#183d65;outline:none;margin:6px 0 10px;font-weight:700}.field:focus{border-color:#247fd0;box-shadow:0 0 0 3px #69b8f433}
+.room-card h3{margin:0 0 12px;font-size:18px;color:#174c86}
+.room-card p{font-size:12px;margin:-5px 0 13px;color:#57728e}
+.field{width:100%;height:46px;border:2px solid #9fc9ee;border-radius:11px;background:#fff;padding:0 13px;color:#183d65;outline:none;margin:6px 0 10px;font-weight:700}
+.field:focus{border-color:#247fd0;box-shadow:0 0 0 3px #69b8f433}
 .action{width:100%;height:47px;border:0;border-radius:12px;background:linear-gradient(#ffc04a,#f18a08);color:#fff;font-weight:1000;letter-spacing:.4px;text-shadow:0 2px 2px #a44c00;box-shadow:0 4px 0 #a95000;margin-top:3px}
-.notice{display:none;margin:12px 2px;padding:12px;border-radius:12px;background:#fff4d8;color:#714400;font-size:12px;font-weight:700;text-align:center}
-@media(max-width:350px){.app{padding-left:9px;padding-right:9px}.modes{gap:4px}.mode .art{width:120%}.player{height:52px}.mode .name{font-size:10px}.mode .sub{font-size:7px}}
+.action:disabled{opacity:.55;cursor:wait}
+.notice{display:none;margin:12px 2px;padding:12px;border-radius:12px;background:#fff4d8;color:#714400;font-size:12px;font-weight:700;text-align:center;line-height:1.45}
+.waiting-page{display:none}
+.code-box{text-align:center;background:#fff;border:2px dashed #69a8df;border-radius:14px;padding:13px;margin:8px 0 15px}
+.code-label{font-size:11px;color:#66809b;font-weight:800}
+.room-code-big{font-size:30px;letter-spacing:6px;color:#174c86;font-weight:1000;margin:6px 0}
+.copy-btn{border:0;border-radius:9px;padding:8px 15px;background:#176fc1;color:white;font-weight:800}
+.player-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #b8d8f4;border-radius:11px;padding:11px;margin:8px 0;color:#1c426c}
+.seat{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#d9ecff;color:#176fc1;font-weight:900;flex-shrink:0}
+.player-info{flex:1;font-size:14px;font-weight:800}
+.host-tag{font-size:10px;background:#fff0c8;color:#956000;padding:4px 7px;border-radius:7px;font-weight:900}
+.wait-note{text-align:center;color:#57728e;font-size:12px;margin:12px 0 2px}
+.leave-btn{background:linear-gradient(#f18b8b,#c83e3e);box-shadow:0 4px 0 #7e2020;text-shadow:none;margin-top:12px}
+
+@media(max-width:350px){
+.app{padding-left:9px;padding-right:9px}
+.modes{gap:4px}
+.mode .art{width:120%}
+.player{height:52px}
+.mode .name{font-size:10px}
+.mode .sub{font-size:7px}
+}
 </style>
 </head>
+
 <body>
 <main class="app">
- <section id="homePage">
-  <header class="top"><div class="brand">BHUTU <span>LUDO</span></div><button class="sound" aria-label="Sound">♫</button></header>
-  <div class="hero"><h1>CHOOSE YOUR GAME</h1><p>Pick a mode and get ready to play!</p></div>
-  <div class="modes">
-   <button class="mode" data-mode="online" aria-label="Online">
-    <img class="panel" src="ic_home_online_bg.png"><img class="art" src="ic_home_online.png">
-    <span class="name">ONLINE</span><span class="sub">Play with players</span>
-   </button>
-   <button class="mode" data-mode="computer" aria-label="Computer">
-    <img class="panel" src="ic_home_computer_bg.png"><img class="art" src="ic_home_computer.png">
-    <span class="name">COMPUTER</span><span class="sub">Play with AI</span>
-   </button>
-   <button class="mode" data-mode="private" aria-label="Private Room">
-    <img class="panel" src="ic_home_friends_bg.png"><img class="art" src="ic_home_friends.png">
-    <span class="name">PRIVATE</span><span class="sub">Play with friends</span>
-   </button>
-  </div>
-  <div class="section-title">SELECT PLAYERS</div>
-  <div class="players" role="group" aria-label="Select number of players">
-   <button class="player" data-players="2">2 <small>PLAYERS</small></button>
-   <button class="player active" data-players="3">3 <small>PLAYERS</small></button>
-   <button class="player" data-players="4">4 <small>PLAYERS</small></button>
-  </div>
-  <div class="footer-note">Choose 2, 3 or 4 players before starting</div>
- </section>
- <section class="room-page" id="roomPage">
-  <button class="back" id="backBtn">← BACK</button>
-  <div class="room-head"><h2>PRIVATE ROOM</h2><p>Play together with your friends</p></div>
-  <div class="room-card"><h3>CREATE ROOM</h3><p>Enter your name to create a new room.</p><input class="field" id="createName" maxlength="16" placeholder="Enter your name"><button class="action" id="createBtn">CREATE ROOM</button></div>
-  <div class="room-card"><h3>JOIN ROOM</h3><p>Enter your name and room code to join.</p><input class="field" id="joinName" maxlength="16" placeholder="Enter your name"><input class="field" id="roomCode" maxlength="8" placeholder="Enter room code" autocapitalize="characters"><button class="action" id="joinBtn">JOIN ROOM</button></div>
-  <div class="notice" id="notice"></div>
- </section>
+
+<!-- HOME SCREEN -->
+<section id="homePage">
+<header class="top">
+<div class="brand">BHUTU <span>LUDO</span></div>
+<button class="sound" aria-label="Sound">♫</button>
+</header>
+
+<div class="hero">
+<h1>CHOOSE YOUR GAME</h1>
+<p>Pick a mode and get ready to play!</p>
+</div>
+
+<div class="modes">
+
+<button class="mode" data-mode="online" aria-label="Online">
+<img class="panel" src="ic_home_online_bg.png">
+<img class="art" src="ic_home_online.png">
+<span class="name">ONLINE</span>
+<span class="sub">Play with players</span>
+</button>
+
+<button class="mode" data-mode="computer" aria-label="Computer">
+<img class="panel" src="ic_home_computer_bg.png">
+<img class="art" src="ic_home_computer.png">
+<span class="name">COMPUTER</span>
+<span class="sub">Play with AI</span>
+</button>
+
+<button class="mode" data-mode="private" aria-label="Private Room">
+<img class="panel" src="ic_home_friends_bg.png">
+<img class="art" src="ic_home_friends.png">
+<span class="name">PRIVATE</span>
+<span class="sub">Play with friends</span>
+</button>
+
+</div>
+
+<div class="section-title">SELECT PLAYERS</div>
+
+<div class="players" role="group" aria-label="Select number of players">
+<button class="player" data-players="2">2 <small>PLAYERS</small></button>
+<button class="player active" data-players="3">3 <small>PLAYERS</small></button>
+<button class="player" data-players="4">4 <small>PLAYERS</small></button>
+</div>
+
+<div class="footer-note">Choose 2, 3 or 4 players before starting</div>
+</section>
+
+<!-- PRIVATE ROOM PAGE -->
+<section class="room-page" id="roomPage">
+
+<button class="back" id="backBtn">← BACK</button>
+
+<div class="room-head">
+<h2>PRIVATE ROOM</h2>
+<p>Play together with your friends</p>
+</div>
+
+<div id="roomForms">
+
+<div class="room-card">
+<h3>CREATE ROOM</h3>
+<p>Enter your name to create a new room.</p>
+<input class="field" id="createName" maxlength="20" placeholder="Enter your name" autocomplete="nickname">
+<button class="action" id="createBtn">CREATE ROOM</button>
+</div>
+
+<div class="room-card">
+<h3>JOIN ROOM</h3>
+<p>Enter your name and room code to join.</p>
+<input class="field" id="joinName" maxlength="20" placeholder="Enter your name" autocomplete="nickname">
+<input class="field" id="roomCode" maxlength="6" inputmode="numeric" placeholder="6-digit room code">
+<button class="action" id="joinBtn">JOIN ROOM</button>
+</div>
+
+</div>
+
+<!-- WAITING ROOM -->
+<div class="waiting-page" id="waitingPage">
+<div class="room-card">
+
+<h3 id="waitingTitle">ROOM CREATED</h3>
+<p>Share this code with your friends.</p>
+
+<div class="code-box">
+<div class="code-label">YOUR ROOM CODE</div>
+<div class="room-code-big" id="shownCode">------</div>
+<button class="copy-btn" id="copyCodeBtn">COPY CODE</button>
+</div>
+
+<h3>PLAYERS <span id="playerCount" style="float:right">0/0</span></h3>
+
+<div id="playerList"></div>
+
+<div class="wait-note" id="waitNote">Waiting for players to join...</div>
+
+<button class="action" id="startBtn" style="display:none">START GAME</button>
+
+<button class="action leave-btn" id="leaveBtn">LEAVE ROOM</button>
+
+</div>
+</div>
+
+<div class="notice" id="notice"></div>
+
+</section>
 </main>
+
 <script>
-let selectedPlayers=3;
-document.querySelectorAll('.player').forEach(btn=>btn.addEventListener('click',()=>{selectedPlayers=Number(btn.dataset.players);document.querySelectorAll('.player').forEach(x=>x.classList.toggle('active',x===btn));}));
-const home=document.getElementById('homePage'),room=document.getElementById('roomPage'),notice=document.getElementById('notice');
-document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{const mode=btn.dataset.mode;if(mode==='private'){home.style.display='none';room.style.display='block';notice.style.display='none';}else{alert(mode==='online'?'Online mode will be connected after the game system is added.':'Computer mode will be added after the game system is built.');}}));
-document.getElementById('backBtn').addEventListener('click',()=>{room.style.display='none';home.style.display='block';});
-function showNotice(msg){notice.textContent=msg;notice.style.display='block';}
-document.getElementById('createBtn').addEventListener('click',()=>{const name=document.getElementById('createName').value.trim();if(!name){showNotice('Please enter your name first.');return;}showNotice('Create Room screen is ready. Real room creation and room code will work after multiplayer backend is connected.');});
-document.getElementById('joinBtn').addEventListener('click',()=>{const name=document.getElementById('joinName').value.trim(),code=document.getElementById('roomCode').value.trim();if(!name||!code){showNotice('Please enter your name and room code.');return;}showNotice('Join Room screen is ready. Room connection will work after multiplayer backend is connected.');});
+// SUPABASE CONNECTION
+const SUPABASE_URL = 'https://qaqbngqvmouktpvumfqp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_lYzVW8aj5Tv5wnuklkY8hw_MXE15qcs';
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let selectedPlayers = 3;
+let currentRoom = null;
+let currentUserId = null;
+let roomChannel = null;
+let busy = false;
+
+const home = document.getElementById('homePage');
+const room = document.getElementById('roomPage');
+const forms = document.getElementById('roomForms');
+const waiting = document.getElementById('waitingPage');
+const notice = document.getElementById('notice');
+
+const createBtn = document.getElementById('createBtn');
+const joinBtn = document.getElementById('joinBtn');
+
+// PLAYER COUNT SELECTION
+document.querySelectorAll('.player').forEach(btn=>{
+btn.addEventListener('click',()=>{
+selectedPlayers = Number(btn.dataset.players);
+document.querySelectorAll('.player').forEach(x=>{
+x.classList.toggle('active',x===btn);
+});
+});
+});
+
+// HOME MODE BUTTONS
+document.querySelectorAll('.mode').forEach(btn=>{
+btn.addEventListener('click',()=>{
+const mode = btn.dataset.mode;
+
+if(mode==='private'){
+home.style.display='none';
+room.style.display='block';
+forms.style.display='block';
+waiting.style.display='none';
+notice.style.display='none';
+}else{
+alert(mode==='online'
+?'Online mode will be added after the private room system.'
+:'Computer mode will be added after the private room system.');
+}
+});
+});
+
+// BACK BUTTON
+document.getElementById('backBtn').addEventListener('click',()=>{
+if(currentRoom){
+showNotice('Please leave the room before going back.');
+return;
+}
+room.style.display='none';
+home.style.display='block';
+notice.style.display='none';
+});
+
+// MESSAGES
+function showNotice(message){
+notice.textContent=message;
+notice.style.display='block';
+}
+
+function setBusy(value){
+busy=value;
+createBtn.disabled=value;
+joinBtn.disabled=value;
+createBtn.textContent=value?'PLEASE WAIT...':'CREATE ROOM';
+joinBtn.textContent=value?'PLEASE WAIT...':'JOIN ROOM';
+}
+
+function errorMessage(error){
+return error?.message || 'Something went wrong. Please try again.';
+}
+
+// ANONYMOUS LOGIN
+async function ensureLogin(){
+const {data,error}=await db.auth.getSession();
+
+if(error) throw error;
+
+if(data.session?.user){
+currentUserId=data.session.user.id;
+return;
+}
+
+const result=await db.auth.signInAnonymously();
+
+if(result.error) throw result.error;
+
+currentUserId=result.data.user.id;
+}
+
+// ENTER WAITING ROOM
+async function enterWaitingRoom(roomData){
+
+currentRoom=roomData;
+
+forms.style.display='none';
+waiting.style.display='block';
+notice.style.display='none';
+
+document.getElementById('shownCode').textContent=roomData.room_code;
+
+document.getElementById('startBtn').style.display=
+roomData.is_host?'block':'none';
+
+document.getElementById('waitingTitle').textContent=
+roomData.is_host?'ROOM CREATED':'ROOM JOINED';
+
+await refreshRoom();
+
+subscribeToRoom();
+}
+
+// UPDATE PLAYER LIST
+async function refreshRoom(){
+
+if(!currentRoom) return;
+
+const roomId=currentRoom.room_id;
+
+const [playersResult,roomResult]=await Promise.all([
+
+db.from('ludo_players')
+.select('player_id,player_name,seat,is_host')
+.eq('room_id',roomId)
+.order('seat'),
+
+db.from('ludo_rooms')
+.select('status,max_players')
+.eq('id',roomId)
+.maybeSingle()
+
+]);
+
+if(playersResult.error){
+showNotice(errorMessage(playersResult.error));
+return;
+}
+
+if(roomResult.error){
+showNotice(errorMessage(roomResult.error));
+return;
+}
+
+if(!roomResult.data){
+showNotice('This room has been closed by the host.');
+await cleanupRoom();
+return;
+}
+
+const players=playersResult.data || [];
+
+document.getElementById('playerCount').textContent=
+players.length+'/'+roomResult.data.max_players;
+
+const list=document.getElementById('playerList');
+list.innerHTML='';
+
+players.forEach(p=>{
+
+const row=document.createElement('div');
+row.className='player-row';
+
+const seat=document.createElement('div');
+seat.className='seat';
+seat.textContent=p.seat;
+
+const name=document.createElement('div');
+name.className='player-info';
+
+name.textContent=p.player_name+
+(p.player_id===currentUserId?' (You)':'');
+
+row.append(seat,name);
+
+if(p.is_host){
+const tag=document.createElement('span');
+tag.className='host-tag';
+tag.textContent='HOST';
+row.append(tag);
+}
+
+list.append(row);
+
+});
+
+const startBtn=document.getElementById('startBtn');
+
+if(roomResult.data.status==='playing'){
+
+startBtn.style.display='none';
+
+document.getElementById('waitNote').textContent=
+'Game started! Ludo board will be connected in the next update.';
+
+}else{
+
+startBtn.style.display=
+currentRoom.is_host?'block':'none';
+
+document.getElementById('waitNote').textContent=
+players.length>=roomResult.data.max_players
+?'Room is full. Host can start the game.'
+:'Waiting for players to join...';
+
+}
+
+}
+
+// REALTIME UPDATES
+function subscribeToRoom(){
+
+if(!currentRoom) return;
+
+if(roomChannel){
+db.removeChannel(roomChannel);
+}
+
+roomChannel=db.channel('ludo-room-'+currentRoom.room_id)
+
+.on('postgres_changes',{
+event:'*',
+schema:'public',
+table:'ludo_players',
+filter:'room_id=eq.'+currentRoom.room_id
+},()=>{
+refreshRoom();
+})
+
+.on('postgres_changes',{
+event:'*',
+schema:'public',
+table:'ludo_rooms',
+filter:'id=eq.'+currentRoom.room_id
+},()=>{
+refreshRoom();
+})
+
+.subscribe();
+}
+
+// CLEANUP
+async function cleanupRoom(){
+
+if(roomChannel){
+await db.removeChannel(roomChannel);
+roomChannel=null;
+}
+
+currentRoom=null;
+
+waiting.style.display='none';
+forms.style.display='block';
+}
+
+// CREATE ROOM
+createBtn.addEventListener('click',async()=>{
+
+const name=document.getElementById('createName').value.trim();
+
+if(!name){
+showNotice('Please enter your name first.');
+return;
+}
+
+if(busy) return;
+
+setBusy(true);
+
+try{
+
+await ensureLogin();
+
+const {data,error}=await db.rpc('create_ludo_room',{
+p_player_name:name,
+p_max_players:selectedPlayers
+});
+
+if(error) throw error;
+
+await enterWaitingRoom(data[0]);
+
+}catch(error){
+
+showNotice(errorMessage(error));
+
+}finally{
+
+setBusy(false);
+
+}
+
+});
+
+// JOIN ROOM
+joinBtn.addEventListener('click',async()=>{
+
+const name=document.getElementById('joinName').value.trim();
+const code=document.getElementById('roomCode').value.trim();
+
+if(!name || !code){
+showNotice('Please enter your name and 6-digit room code.');
+return;
+}
+
+if(!/^\d{6}$/.test(code)){
+showNotice('Room code must contain exactly 6 digits.');
+return;
+}
+
+if(busy) return;
+
+setBusy(true);
+
+try{
+
+await ensureLogin();
+
+const {data,error}=await db.rpc('join_ludo_room',{
+p_room_code:code,
+p_player_name:name
+});
+
+if(error) throw error;
+
+await enterWaitingRoom(data[0]);
+
+}catch(error){
+
+showNotice(errorMessage(error));
+
+}finally{
+
+setBusy(false);
+
+}
+
+});
+
+// COPY ROOM CODE
+document.getElementById('copyCodeBtn').addEventListener('click',async()=>{
+
+if(!currentRoom) return;
+
+try{
+
+await navigator.clipboard.writeText(currentRoom.room_code);
+
+showNotice('Room code copied. Share it with your friends.');
+
+}catch(error){
+
+showNotice('Your room code is: '+currentRoom.room_code);
+
+}
+
+});
+
+// HOST START BUTTON
+document.getElementById('startBtn').addEventListener('click',async()=>{
+
+if(!currentRoom || !currentRoom.is_host) return;
+
+const btn=document.getElementById('startBtn');
+
+btn.disabled=true;
+
+try{
+
+const {error}=await db.rpc('start_ludo_room',{
+p_room_code:currentRoom.room_code
+});
+
+if(error) throw error;
+
+await refreshRoom();
+
+}catch(error){
+
+showNotice(errorMessage(error));
+
+}finally{
+
+btn.disabled=false;
+
+}
+
+});
+
+// LEAVE ROOM
+document.getElementById('leaveBtn').addEventListener('click',async()=>{
+
+if(!currentRoom) return;
+
+const code=currentRoom.room_code;
+const btn=document.getElementById('leaveBtn');
+
+btn.disabled=true;
+
+try{
+
+const {error}=await db.rpc('leave_ludo_room',{
+p_room_code:code
+});
+
+if(error) throw error;
+
+await cleanupRoom();
+
+notice.style.display='none';
+
+}catch(error){
+
+showNotice(errorMessage(error));
+
+}finally{
+
+btn.disabled=false;
+
+}
+
+});
+
+// BACKGROUND ANONYMOUS SESSION
+ensureLogin().catch(error=>{
+console.error('Anonymous sign-in:',error);
+});
+
 </script>
 </body>
 </html>
