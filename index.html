@@ -8,6 +8,7 @@
 <title>Ludo - Home</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="ludo-game.js"></script>
 
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -197,7 +198,7 @@ let currentRoom = null;
 let currentUserId = null;
 let roomChannel = null;
 let busy = false;
-
+let boardOpened = false;
 const home = document.getElementById('homePage');
 const room = document.getElementById('roomPage');
 const forms = document.getElementById('roomForms');
@@ -385,7 +386,12 @@ if(roomResult.data.status==='playing'){
 startBtn.style.display='none';
 
 document.getElementById('waitNote').textContent=
-'Game started! Ludo board will be connected in the next update.';
+'Game started!';
+
+if(!boardOpened && typeof window.showLudoBoard==='function'){
+  boardOpened=true;
+  window.showLudoBoard(players,roomResult.data.max_players);
+}
 
 }else{
 
@@ -442,7 +448,8 @@ roomChannel=null;
 }
 
 currentRoom=null;
-
+boardOpened=false;
+  
 waiting.style.display='none';
 forms.style.display='block';
 }
