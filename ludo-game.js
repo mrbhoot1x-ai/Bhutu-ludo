@@ -17,7 +17,16 @@ function addStyles(){
  #ludoGame .lg-back{border:1px solid #b9dcff;background:#1769b5;color:white;border-radius:10px;padding:9px 12px;font-weight:800}
  #ludoGame .lg-title{font-size:17px;font-weight:900;letter-spacing:1px}
  #ludoGame .lg-turn{background:#ffffffed;border-radius:12px;padding:8px 12px;margin:3px 0 8px;width:100%;text-align:center;font-size:13px;font-weight:900}
- #ludoGame .lg-board{width:100%;aspect-ratio:750/1700;position:relative;background:url('ludo-assets/board/bg_game.webp') center/100% 100% no-repeat;overflow:hidden;border-radius:14px;box-shadow:0 5px 18px #061a3c99}
+ #ludoGame .lg-board{
+  width:min(100%, calc((100dvh - 230px)*750/1700));
+  height:min(calc(100dvh - 230px), 900px);
+  aspect-ratio:750/1700;
+  flex-shrink:0;
+  position:relative;
+  background:url('ludo-assets/board/bg_game.webp') center/100% 100% no-repeat;
+  background-size:100% 100%;
+  border-radius:14px;
+}
  #ludoGame .lg-token{position:absolute;width:5.5%;aspect-ratio:1;border-radius:50% 50% 45% 45%;border:2px solid #fff;box-shadow:0 2px 4px #14243d99;transform:translate(-50%,-50%);z-index:3}
  #ludoGame .lg-token:after{content:'';position:absolute;width:35%;height:35%;left:30%;top:12%;border-radius:50%;background:#ffffffa8}
  #ludoGame .lg-dock{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
