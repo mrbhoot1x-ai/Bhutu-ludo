@@ -9,7 +9,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="ludo-game.js"></script>
-
+<script src="ludo-match.js"></script>
+  
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#17345b;--gold:#ff9b16;--blue:#1675d5}
@@ -229,10 +230,16 @@ room.style.display='block';
 forms.style.display='block';
 waiting.style.display='none';
 notice.style.display='none';
+}else if(mode==='computer'){
+home.style.display='none';
+if(typeof window.startComputerMatch==='function'){
+  window.startComputerMatch(selectedPlayers);
 }else{
-alert(mode==='online'
-?'Online mode will be added after the private room system.'
-:'Computer mode will be added after the private room system.');
+  home.style.display='block';
+  alert('Computer mode could not load. Please refresh.');
+}
+}else{
+alert('Online mode will be added later.');
 }
 });
 });
