@@ -1,5 +1,5 @@
 
-/* BHUTU LUDO - PLAYER PROFILE CARD UPDATE */
+/* BHUTU LUDO - PLAYER CARDS OUTSIDE BOARD */
 (function(){
 
 const colors=[
@@ -14,7 +14,8 @@ let activeTurn=0;
 let rolling=false;
 
 function addStyles(){
- if(document.getElementById('ludoBoardStyles'))return;
+ const old=document.getElementById('ludoBoardStyles');
+ if(old)old.remove();
 
  const s=document.createElement('style');
  s.id='ludoBoardStyles';
@@ -23,23 +24,24 @@ function addStyles(){
  position:fixed;
  inset:0;
  z-index:50;
- overflow:hidden;
+ overflow:auto;
  background:radial-gradient(#397ec0,#102d59);
- color:#17345b;
+ color:white;
  font-family:Arial,sans-serif;
 }
+
 #ludoGame *{box-sizing:border-box}
 
 #ludoGame .lg-wrap{
  width:100%;
- height:100%;
- height:100dvh;
- padding:7px 8px;
+ min-height:100%;
+ min-height:100dvh;
+ padding:12px 14px 18px;
  display:flex;
  flex-direction:column;
  align-items:center;
- justify-content:space-around;
- gap:5px;
+ justify-content:space-evenly;
+ gap:10px;
 }
 
 #ludoGame .lg-top{
@@ -47,8 +49,7 @@ function addStyles(){
  display:flex;
  align-items:center;
  justify-content:space-between;
- gap:4px;
- color:white;
+ gap:5px;
  flex-shrink:0;
 }
 
@@ -56,8 +57,8 @@ function addStyles(){
  border:2px solid #b9dcff;
  background:#1769b5;
  color:white;
- border-radius:12px;
- padding:9px 11px;
+ border-radius:13px;
+ padding:10px 12px;
  font-size:14px;
  font-weight:800;
  white-space:nowrap;
@@ -67,6 +68,7 @@ function addStyles(){
  font-size:clamp(15px,4.5vw,21px);
  font-weight:900;
  letter-spacing:1px;
+ white-space:nowrap;
 }
 
 #ludoGame .lg-count{
@@ -74,30 +76,119 @@ function addStyles(){
  white-space:nowrap;
 }
 
-#ludoGame .lg-turn{
- background:#ffffffed;
- border-radius:13px;
- padding:9px;
+#ludoGame .lg-arena{
+ width:min(94vw,660px,calc(100dvh - 360px));
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+ flex-shrink:0;
+}
+
+#ludoGame .lg-player-row{
  width:100%;
- text-align:center;
- font-size:14px;
- font-weight:900;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ height:70px;
  flex-shrink:0;
 }
 
 #ludoGame .lg-board{
- width:min(94vw,660px,calc(100dvh - 230px));
+ width:100%;
  aspect-ratio:1/1;
- flex-shrink:1;
- min-height:0;
  position:relative;
  background:url('ludo-assets/board/BG_playArea.png') center/100% 100% no-repeat;
  border-radius:13px;
  filter:drop-shadow(0 5px 8px #061a3c66);
  overflow:hidden;
+ flex-shrink:0;
 }
 
-/* GOTI */
+/* PLAYER CARDS */
+#ludoGame .lg-home-panel{
+ width:31%;
+ height:66px;
+ padding:5px 7px;
+ border:2px solid #ffffffd9;
+ border-radius:15px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:4px;
+ box-shadow:0 3px 7px #0005;
+ flex-shrink:0;
+}
+
+#ludoGame .lg-home-panel.active{
+ outline:3px solid #ffd45b;
+ box-shadow:0 0 12px #ffdf6a;
+}
+
+#ludoGame .lg-home-panel.green{background:#27a953}
+#ludoGame .lg-home-panel.yellow{background:#d9ae22}
+#ludoGame .lg-home-panel.red{background:#d94145}
+#ludoGame .lg-home-panel.blue{background:#278acb}
+
+#ludoGame .lg-user{
+ min-width:0;
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ overflow:visible;
+}
+
+#ludoGame .lg-profile{
+ width:35px;
+ height:35px;
+ flex-shrink:0;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:white;
+ font-weight:900;
+ font-size:16px;
+ border:3px solid white;
+ box-shadow:0 2px 4px #0005;
+}
+
+#ludoGame .lg-name{
+ width:100%;
+ font-size:clamp(10px,2.8vw,13px);
+ font-weight:900;
+ text-align:center;
+ white-space:normal;
+ overflow:visible;
+ text-overflow:clip;
+ line-height:1.05;
+ color:white;
+ text-shadow:0 1px 2px #333;
+ margin-top:3px;
+}
+
+#ludoGame .lg-dice{
+ width:48px;
+ height:48px;
+ flex-shrink:0;
+ border:0;
+ padding:1px;
+ background:transparent;
+}
+
+#ludoGame .lg-dice img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+#ludoGame .lg-dice:disabled{
+ opacity:.9;
+}
+
+/* TOKENS */
 #ludoGame .lg-token{
  position:absolute;
  width:5.5%;
@@ -133,158 +224,33 @@ function addStyles(){
  background:#ffffff99;
 }
 
-/* PLAYER PROFILE CARDS - OUTSIDE BOARD */
-#ludoGame .lg-home-panel{
- position:absolute;
- width:29%;
- height:70px;
- padding:5px 7px;
- border:2px solid #ffffffc9;
- border-radius:15px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:5px;
- z-index:8;
- box-shadow:0 3px 7px #0005;
-}
-
-#ludoGame .lg-home-panel.active{
- outline:3px solid #ffd45b;
- box-shadow:0 0 12px #ffdf6a;
-}
-
-#ludoGame .lg-home-panel.green{
- left:7.5%;
- top:34%;
- background:#27a953;
-}
-
-#ludoGame .lg-home-panel.yellow{
- right:7.5%;
- top:34%;
- background:#d9ae22;
-}
-
-#ludoGame .lg-home-panel.red{
- left:7.5%;
- bottom:13%;
- background:#d94145;
-}
-
-#ludoGame .lg-home-panel.blue{
- right:7.5%;
- bottom:13%;
- background:#278acb;
-}
-
-/* PROFILE + NAME */
-#ludoGame .lg-user{
- min-width:0;
- flex:1;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- overflow:hidden;
-}
-
-#ludoGame .lg-profile{
- width:34px;
- height:34px;
- flex-shrink:0;
- border-radius:50%;
- display:flex;
- align-items:center;
- justify-content:center;
- color:white;
- font-weight:900;
- font-size:16px;
- border:3px solid white;
- box-shadow:0 2px 4px #0005;
-}
-
-#ludoGame .lg-name{
- width:100%;
- font-size:12px;
- font-weight:900;
- text-align:center;
- white-space:nowrap;
- overflow:hidden;
- text-overflow:ellipsis;
- color:white;
- text-shadow:0 1px 2px #333;
- margin-top:3px;
-}
-
-/* NO STATUS TEXT UNDER NAME */
-#ludoGame .lg-status{
- display:none !important;
-}
-
-/* EXISTING DICE BUTTON */
-#ludoGame .lg-dice{
- width:48px;
- height:48px;
- flex-shrink:0;
- border:0;
- padding:1px;
- background:transparent;
-}
-
-#ludoGame .lg-dice img{
- width:100%;
- height:100%;
- object-fit:contain;
-}
-
-#ludoGame .lg-dice:disabled{
- opacity:.85;
-}
-
 #ludoGame .lg-exit{
  width:100%;
+ max-width:660px;
  border:0;
- border-radius:12px;
- padding:12px 8px;
+ border-radius:13px;
+ padding:14px 8px;
  background:#d84c4c;
  color:white;
  font-weight:900;
- font-size:14px;
+ font-size:15px;
  flex-shrink:0;
 }
 
-@media(max-height:700px){
+@media(max-height:850px){
  #ludoGame .lg-wrap{
-  gap:3px;
-  padding:4px 7px;
+  justify-content:flex-start;
+  gap:9px;
+  padding-top:8px;
  }
-
- #ludoGame .lg-turn{
-  padding:6px;
+ #ludoGame .lg-arena{
+  width:min(92vw,calc(100dvh - 270px));
  }
-
- #ludoGame .lg-board{
-  width:min(90vw,calc(100dvh - 190px));
- }
-
- #ludoGame .lg-home-panel{
-  height:60px;
- }
-
- #ludoGame .lg-profile{
-  width:29px;
-  height:29px;
- }
-
- #ludoGame .lg-dice{
-  width:42px;
-  height:42px;
- }
-
- #ludoGame .lg-exit{
-  padding:8px;
- }
+ #ludoGame .lg-player-row{height:58px}
+ #ludoGame .lg-home-panel{height:56px}
+ #ludoGame .lg-profile{width:29px;height:29px}
+ #ludoGame .lg-dice{width:42px;height:42px}
+ #ludoGame .lg-exit{padding:10px}
 }
 `;
 
@@ -298,6 +264,18 @@ function build(players,maxPlayers){
  const old=document.getElementById('ludoGame');
  if(old)old.remove();
 
+ activePlayers=players.slice(0,maxPlayers).map((p,i)=>{
+  const seat=Number(p.seat)||i+1;
+  return {
+   player_name:p.player_name||'Player',
+   seat:seat,
+   color:colors.find(c=>c.seat===seat)||colors[i]
+  };
+ });
+
+ activeTurn=0;
+ rolling=false;
+
  const screen=document.createElement('div');
  screen.id='ludoGame';
 
@@ -310,9 +288,15 @@ function build(players,maxPlayers){
    <div class="lg-count">${maxPlayers} PLAYERS</div>
   </div>
 
-  <div class="lg-turn" id="lgTurn">Game started</div>
+  <div class="lg-arena">
 
-  <div class="lg-board" id="lgBoard"></div>
+   <div class="lg-player-row" id="lgTopPlayers"></div>
+
+   <div class="lg-board" id="lgBoard"></div>
+
+   <div class="lg-player-row" id="lgBottomPlayers"></div>
+
+  </div>
 
   <button class="lg-exit" id="lgExit">
    LEAVE GAME / ROOM
@@ -323,22 +307,8 @@ function build(players,maxPlayers){
 
  document.body.appendChild(screen);
 
- activePlayers=players.slice(0,maxPlayers).map((p,i)=>{
-  const seat=Number(p.seat)||i+1;
-
-  return {
-   player_name:p.player_name||'Player',
-   seat:seat,
-   color:colors.find(c=>c.seat===seat)||colors[i]
-  };
- });
-
- activeTurn=0;
- rolling=false;
-
  const board=screen.querySelector('#lgBoard');
 
- // FOUR HOME BASES AND TOKENS
  const tokenPositions={
   1:[[12,74],[24,74],[12,83],[24,83]],
   2:[[12,12],[24,12],[12,21],[24,21]],
@@ -350,19 +320,15 @@ function build(players,maxPlayers){
   tokenPositions[p.seat].forEach(pos=>{
    const token=document.createElement('div');
    token.className='lg-token';
-
    token.style.background=
     `radial-gradient(circle at 35% 25%,#fff,${p.color.hex} 42%,${p.color.hex} 75%,#333)`;
-
    token.style.left=pos[0]+'%';
    token.style.top=pos[1]+'%';
-
    board.appendChild(token);
   });
  });
 
- // PLAYER PROFILE CARDS
- colors.forEach(c=>{
+ function makeCard(c){
 
   const p=activePlayers.find(x=>x.seat===c.seat);
 
@@ -375,13 +341,10 @@ function build(players,maxPlayers){
 
   panel.innerHTML=`
    <div class="lg-user">
-
     <div class="lg-profile" style="background:${c.hex}">
      ${initial}
     </div>
-
     <div class="lg-name"></div>
-
    </div>
 
    <button class="lg-dice" ${p?'':'disabled'}>
@@ -391,17 +354,23 @@ function build(players,maxPlayers){
 
   panel.querySelector('.lg-name').textContent=name;
 
-  // IMPORTANT: CARDS ARE OUTSIDE THE BOARD
-  screen.appendChild(panel);
- });
+  return panel;
+ }
+
+ // Screenshot order: GREEN/YELLOW above, RED/BLUE below
+ const topPlayers=screen.querySelector('#lgTopPlayers');
+ const bottomPlayers=screen.querySelector('#lgBottomPlayers');
+
+ topPlayers.appendChild(makeCard(colors[1]));
+ topPlayers.appendChild(makeCard(colors[2]));
+
+ bottomPlayers.appendChild(makeCard(colors[0]));
+ bottomPlayers.appendChild(makeCard(colors[3]));
 
  function updateTurn(){
 
   const p=activePlayers[activeTurn];
   if(!p)return;
-
-  screen.querySelector('#lgTurn').textContent=
-   p.player_name+"'s turn";
 
   screen.querySelectorAll('.lg-home-panel').forEach(panel=>{
 
@@ -413,7 +382,6 @@ function build(players,maxPlayers){
    const dice=panel.querySelector('.lg-dice');
 
    if(activePlayers.some(x=>x.seat===seat)){
-
     dice.disabled=!isActive||rolling;
 
     dice.querySelector('img').src=
@@ -444,21 +412,14 @@ function build(players,maxPlayers){
    const timer=setInterval(()=>{
 
     const n=Math.floor(Math.random()*6)+1;
-
     img.src='ludo-assets/dice/ic_dice_point_'+n+'.png';
 
     ticks++;
 
     if(ticks>=8){
-
      clearInterval(timer);
 
      img.src='ludo-assets/dice/ic_dice_point_'+value+'.png';
-
-     screen.querySelector('#lgTurn').textContent=
-      activePlayers[activeTurn].player_name+
-      ' rolled '+value+
-      (value===6?'. Roll again!':'. Turn passes after this roll.');
 
      setTimeout(()=>{
 
@@ -469,7 +430,7 @@ function build(players,maxPlayers){
       rolling=false;
       updateTurn();
 
-     },1200);
+     },1000);
     }
 
    },80);
@@ -482,7 +443,6 @@ function build(players,maxPlayers){
 
  screen.querySelector('#lgExit').onclick=()=>{
   screen.style.display='none';
-
   const leave=document.getElementById('leaveBtn');
   if(leave)leave.click();
  };
