@@ -1,5 +1,5 @@
 
-/* BHUTU LUDO - FULL MOBILE BOARD */
+/* BHUTU LUDO - PLAYER PROFILE CARD UPDATE */
 (function(){
 
 const colors=[
@@ -18,7 +18,6 @@ function addStyles(){
 
  const s=document.createElement('style');
  s.id='ludoBoardStyles';
-
  s.textContent=`
 #ludoGame{
  position:fixed;
@@ -29,7 +28,6 @@ function addStyles(){
  color:#17345b;
  font-family:Arial,sans-serif;
 }
-
 #ludoGame *{box-sizing:border-box}
 
 #ludoGame .lg-wrap{
@@ -135,64 +133,65 @@ function addStyles(){
  background:#ffffff99;
 }
 
-/* PLAYER PANEL - HOME BASE KE ANDAR */
+/* PLAYER PROFILE CARDS - OUTSIDE BOARD */
 #ludoGame .lg-home-panel{
  position:absolute;
- width:30%;
- height:11%;
- padding:2px;
- border:1.5px solid #ffffffbd;
- border-radius:9px;
+ width:29%;
+ height:70px;
+ padding:5px 7px;
+ border:2px solid #ffffffc9;
+ border-radius:15px;
  display:flex;
  align-items:center;
- justify-content:space-around;
- gap:2px;
- z-index:5;
- box-shadow:0 2px 5px #0004;
+ justify-content:space-between;
+ gap:5px;
+ z-index:8;
+ box-shadow:0 3px 7px #0005;
 }
 
 #ludoGame .lg-home-panel.active{
- outline:3px solid #ffc94c;
- box-shadow:0 0 9px #ffdf6a;
+ outline:3px solid #ffd45b;
+ box-shadow:0 0 12px #ffdf6a;
 }
 
 #ludoGame .lg-home-panel.green{
- left:3%;
- top:25%;
- background:#39b85acb;
+ left:7.5%;
+ top:34%;
+ background:#27a953;
 }
 
 #ludoGame .lg-home-panel.yellow{
- right:3%;
- top:25%;
- background:#f3c52dcc;
+ right:7.5%;
+ top:34%;
+ background:#d9ae22;
 }
 
 #ludoGame .lg-home-panel.red{
- left:3%;
- bottom:3%;
- background:#e83d3dcc;
+ left:7.5%;
+ bottom:13%;
+ background:#d94145;
 }
 
 #ludoGame .lg-home-panel.blue{
- right:3%;
- bottom:3%;
- background:#3288e8cc;
+ right:7.5%;
+ bottom:13%;
+ background:#278acb;
 }
 
+/* PROFILE + NAME */
 #ludoGame .lg-user{
  min-width:0;
+ flex:1;
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
- flex:1;
  overflow:hidden;
 }
 
 #ludoGame .lg-profile{
- width:clamp(20px,5.5vw,32px);
- height:clamp(20px,5.5vw,32px);
+ width:34px;
+ height:34px;
  flex-shrink:0;
  border-radius:50%;
  display:flex;
@@ -200,33 +199,33 @@ function addStyles(){
  justify-content:center;
  color:white;
  font-weight:900;
- font-size:12px;
- border:2px solid white;
+ font-size:16px;
+ border:3px solid white;
  box-shadow:0 2px 4px #0005;
 }
 
 #ludoGame .lg-name{
  width:100%;
- font-size:clamp(8px,2.4vw,12px);
+ font-size:12px;
  font-weight:900;
  text-align:center;
  white-space:nowrap;
  overflow:hidden;
  text-overflow:ellipsis;
- color:#fff;
- text-shadow:0 1px 2px #333;
- margin-top:2px;
-}
-
-#ludoGame .lg-status{
- font-size:8px;
  color:white;
- white-space:nowrap;
+ text-shadow:0 1px 2px #333;
+ margin-top:3px;
 }
 
+/* NO STATUS TEXT UNDER NAME */
+#ludoGame .lg-status{
+ display:none !important;
+}
+
+/* EXISTING DICE BUTTON */
 #ludoGame .lg-dice{
- width:clamp(30px,10vw,48px);
- height:clamp(30px,10vw,48px);
+ width:48px;
+ height:48px;
  flex-shrink:0;
  border:0;
  padding:1px;
@@ -256,13 +255,36 @@ function addStyles(){
 }
 
 @media(max-height:700px){
- #ludoGame .lg-wrap{gap:3px;padding:4px 7px}
- #ludoGame .lg-turn{padding:6px}
+ #ludoGame .lg-wrap{
+  gap:3px;
+  padding:4px 7px;
+ }
+
+ #ludoGame .lg-turn{
+  padding:6px;
+ }
+
  #ludoGame .lg-board{
   width:min(90vw,calc(100dvh - 190px));
  }
- #ludoGame .lg-home-panel{height:12%}
- #ludoGame .lg-exit{padding:8px}
+
+ #ludoGame .lg-home-panel{
+  height:60px;
+ }
+
+ #ludoGame .lg-profile{
+  width:29px;
+  height:29px;
+ }
+
+ #ludoGame .lg-dice{
+  width:42px;
+  height:42px;
+ }
+
+ #ludoGame .lg-exit{
+  padding:8px;
+ }
 }
 `;
 
@@ -292,7 +314,9 @@ function build(players,maxPlayers){
 
   <div class="lg-board" id="lgBoard"></div>
 
-  <button class="lg-exit" id="lgExit">LEAVE GAME / ROOM</button>
+  <button class="lg-exit" id="lgExit">
+   LEAVE GAME / ROOM
+  </button>
 
  </div>
  `;
@@ -301,6 +325,7 @@ function build(players,maxPlayers){
 
  activePlayers=players.slice(0,maxPlayers).map((p,i)=>{
   const seat=Number(p.seat)||i+1;
+
   return {
    player_name:p.player_name||'Player',
    seat:seat,
@@ -313,7 +338,7 @@ function build(players,maxPlayers){
 
  const board=screen.querySelector('#lgBoard');
 
- // FOUR HOME BASES AND THEIR TOKENS
+ // FOUR HOME BASES AND TOKENS
  const tokenPositions={
   1:[[12,74],[24,74],[12,83],[24,83]],
   2:[[12,12],[24,12],[12,21],[24,21]],
@@ -336,7 +361,7 @@ function build(players,maxPlayers){
   });
  });
 
- // PLAYER PANEL INSIDE EACH COLOUR HOME
+ // PLAYER PROFILE CARDS
  colors.forEach(c=>{
 
   const p=activePlayers.find(x=>x.seat===c.seat);
@@ -345,16 +370,18 @@ function build(players,maxPlayers){
   panel.className='lg-home-panel '+c.name.toLowerCase();
   panel.dataset.seat=c.seat;
 
-  const name=p?p.player_name:'Waiting';
+  const name=p?p.player_name:'Empty seat';
   const initial=p?name.charAt(0).toUpperCase():'?';
 
   panel.innerHTML=`
    <div class="lg-user">
+
     <div class="lg-profile" style="background:${c.hex}">
      ${initial}
     </div>
+
     <div class="lg-name"></div>
-    <div class="lg-status">${p?'Waiting turn':'Empty seat'}</div>
+
    </div>
 
    <button class="lg-dice" ${p?'':'disabled'}>
@@ -364,7 +391,8 @@ function build(players,maxPlayers){
 
   panel.querySelector('.lg-name').textContent=name;
 
-  board.appendChild(panel);
+  // IMPORTANT: CARDS ARE OUTSIDE THE BOARD
+  screen.appendChild(panel);
  });
 
  function updateTurn(){
@@ -382,11 +410,10 @@ function build(players,maxPlayers){
 
    panel.classList.toggle('active',isActive);
 
-   const status=panel.querySelector('.lg-status');
    const dice=panel.querySelector('.lg-dice');
 
    if(activePlayers.some(x=>x.seat===seat)){
-    status.textContent=isActive?'Your turn':'Waiting turn';
+
     dice.disabled=!isActive||rolling;
 
     dice.querySelector('img').src=
@@ -455,6 +482,7 @@ function build(players,maxPlayers){
 
  screen.querySelector('#lgExit').onclick=()=>{
   screen.style.display='none';
+
   const leave=document.getElementById('leaveBtn');
   if(leave)leave.click();
  };
